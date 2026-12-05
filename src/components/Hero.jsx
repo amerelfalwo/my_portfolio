@@ -10,7 +10,7 @@ const Hero = memo(() => {
   const jobTitle = settings?.jobTitle || settings?.title || '';
   const resumeUrl = settings?.resumeUrl || settings?.cvUrl || '';
   const githubUrl = settings?.githubUrl || settings?.github || settings?.socialLinks?.github || '';
-  const heroImage = settings?.heroImage || settings?.profileImageUrl || '';
+  const heroImage = settings?.heroImage || settings?.profileImageUrl || '/hero.webp';
   const projectCount = Array.isArray(liveProjects) ? liveProjects.length : 0;
   const secondaryStat = Array.isArray(settings?.heroStats) && settings.heroStats.length > 1
     ? settings.heroStats[1]
@@ -73,15 +73,17 @@ const Hero = memo(() => {
                 Hello
               </h1>
 
-              {/* Subtitle with Dash */}
-              {(name || jobTitle) && (
-                <p className="text-base sm:text-lg text-foreground font-normal tracking-wide mt-3 sm:mt-4">
-                  — {name ? `I'm ${name}` : ''}{name && jobTitle ? `, ${jobTitle}` : jobTitle}
-                </p>
-              )}
+              {/* Subtitle with Dash (reserved height prevents CLS while settings load) */}
+              <p className="text-base sm:text-lg text-foreground font-normal tracking-wide mt-3 sm:mt-4 min-h-[1.75rem]">
+                {(name || jobTitle) ? (
+                  <>— {name ? `I'm ${name}` : ''}{name && jobTitle ? `, ${jobTitle}` : jobTitle}</>
+                ) : (
+                  <span className="opacity-0" aria-hidden="true">—</span>
+                )}
+              </p>
 
-              {/* Desktop CTAs */}
-              <div className="mt-5 lg:mt-6 hidden lg:flex items-center gap-6">
+              {/* Desktop CTAs (reserved height prevents CLS) */}
+              <div className="mt-5 lg:mt-6 hidden lg:flex items-center gap-6 min-h-[38px]">
                 {resumeUrl && (
                   <a
                     href={resumeUrl}
@@ -106,9 +108,9 @@ const Hero = memo(() => {
                 )}
               </div>
 
-              {/* Mobile-only "Download CV" pill under Subtitle */}
-              {resumeUrl && (
-                <div className="mt-5 block lg:hidden">
+              {/* Mobile-only "Download CV" pill under Subtitle (reserved height prevents CLS) */}
+              <div className="mt-5 block lg:hidden min-h-[34px]">
+                {resumeUrl && (
                   <a
                     href={resumeUrl}
                     target="_blank"
@@ -118,8 +120,8 @@ const Hero = memo(() => {
                     <span>Download CV</span>
                     <span className="inline-block rtl:-scale-x-100" aria-hidden="true">→</span>
                   </a>
-                </div>
-              )}
+                )}
+              </div>
             </div>
 
             {/* Flexible empty space before scroll down */}

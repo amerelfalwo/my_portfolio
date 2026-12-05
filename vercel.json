@@ -15,6 +15,18 @@
         { "key": "Link", "value": "<https://amirelrefai.dev/>; rel=\"canonical\"" },
         { "key": "X-Robots-Tag", "value": "all" }
       ]
+    },
+    {
+      "source": "/(images|icons)/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/:file(hero\\.webp|about-work\\.webp|about-code\\.webp|icon-classic\\.svg)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
     }
   ],
   "rewrites": [
