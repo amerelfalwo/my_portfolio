@@ -2,52 +2,36 @@ import { useState, useEffect } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 
 export default function PageLoader() {
-  const [visible, setVisible] = useState(() => {
-    // Only show once per session in the browser
-    if (typeof window === 'undefined') return false;
-    const seen = sessionStorage.getItem('portfolio_preloader_seen');
-    return !seen;
-  });
-
+  const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     if (!visible) return;
 
-    // Check for prefers-reduced-motion
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      sessionStorage.setItem('portfolio_preloader_seen', 'true');
-      setVisible(false);
-      return;
-    }
-
-    // Prevent body scroll during intro
     document.body.style.overflow = 'hidden';
 
-    // Non-linear realistic progress steps
     const steps = [
-      { target: 20, delay: 80 },
-      { target: 45, delay: 220 },
-      { target: 70, delay: 420 },
-      { target: 90, delay: 650 },
-      { target: 100, delay: 850 },
+      { target: 25, delay: 70 },
+      { target: 55, delay: 200 },
+      { target: 80, delay: 380 },
+      { target: 100, delay: 620 },
     ];
 
+    let hideTimer;
     const timeouts = steps.map(({ target, delay }) =>
       setTimeout(() => {
         setProgress(target);
         if (target === 100) {
-          setTimeout(() => {
-            sessionStorage.setItem('portfolio_preloader_seen', 'true');
+          hideTimer = setTimeout(() => {
             setVisible(false);
-          }, 300);
+          }, 260);
         }
       }, delay)
     );
 
     return () => {
       timeouts.forEach(clearTimeout);
+      clearTimeout(hideTimer);
       document.body.style.overflow = '';
     };
   }, [visible]);
@@ -65,7 +49,7 @@ export default function PageLoader() {
           exit={{
             opacity: 0,
             transition: {
-              duration: 0.5,
+              duration: 0.4,
               ease: [0.22, 1, 0.36, 1],
             },
           }}
@@ -74,7 +58,6 @@ export default function PageLoader() {
           aria-live="polite"
           aria-label="Loading page"
         >
-          {/* Centered minimalist brand & progress line matching exact user specification */}
           <div className="flex flex-col items-center justify-center text-center max-w-sm w-full">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-foreground">
               Amir Elrefai
@@ -96,4 +79,3 @@ export default function PageLoader() {
     </AnimatePresence>
   );
 }
-
