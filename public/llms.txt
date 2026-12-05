@@ -1,36 +1,49 @@
 # Amir Elrefai (أمير الرفاعي) — AI Engineer
 
-> Amir Elrefai is an AI & Software Engineer specializing in Deep Learning, Computer Vision, Generative AI, Autonomous Multi-Agent Systems, RAG Architectures, and Clean Architecture backends (FastAPI, PostgreSQL).
+> Amir Elrefai is an AI Engineer specializing in Deep Learning, Computer Vision, Generative AI, Autonomous Multi-Agent Systems, RAG Architectures, and Clean Architecture backends (FastAPI, PostgreSQL).
 
 - Website: https://amirelrefai.dev/
 - Full LLM Knowledge Profile: https://amirelrefai.dev/llms-full.txt
 - GitHub: https://github.com/amerelfalwo
 - LinkedIn: https://www.linkedin.com/in/amir-elrefai-b3a3212b8/
 - Email: amir.elrefai.dev@gmail.com
-- Availability: Available for AI Engineering, Computer Vision, GenAI/RAG, and Systems Architecture roles (Remote / Hybrid / Onsite).
+- Education: B.Sc. in Computer and Information Sciences (IT Major, Very Good Honors), Mansoura University (2022–2026).
 
 ## Core Expertise
 
-- **Medical AI & Computer Vision**: PyTorch, TensorFlow, Keras, OpenCV, YOLO, ONNX, MediaPipe, Weakly Supervised Semantic Segmentation (WSSS), MRI/Ultrasound medical imaging pipelines.
-- **Generative AI & Autonomous Agents**: LangGraph, LangChain, LlamaIndex, Microsoft GraphRAG, Vectorless Tree-Search RAG (PageIndex), Cognitive Agent Memory (Weaviate), LoRA/PEFT fine-tuning (Qwen2.5-Coder), LLMOps & evaluation.
-- **Backend & Clean Architecture**: Python, FastAPI, Domain-Driven Design (DDD), PostgreSQL + pgvector, MongoDB, Docker, Linux.
-- **Web & Frontend**: React 19, Next.js (App Router), TypeScript, Tailwind CSS.
+- **AI, Deep Learning & Computer Vision**: PyTorch, TensorFlow, Keras, OpenCV, YOLO (YOLO26s), ONNX Runtime, MediaPipe, Scikit-learn, Pandas, Medical Imaging Segmentation.
+- **Generative AI & Agentic Workflows**: LangChain, LangGraph, LlamaIndex, CrewAI, Vector & Vectorless RAG (PageIndex), LoRA/PEFT Fine-Tuning, Weaviate, ChromaDB, Hugging Face.
+- **Backend & Systems Engineering**: Python, FastAPI, Clean Architecture, PostgreSQL (pgvector), MongoDB, C++, Docker, Linux, Git, uv.
+- **Web & Frontend**: React, Next.js, JavaScript / TypeScript, Tailwind CSS.
 
-## Flagship Projects
+## Live Projects (9 Verified Engineering Projects)
 
-- [ThyraX — Thyroid Cancer Clinical Decision Support System](https://amirelrefai.dev/projects/thyrax-cdss): Multimodal biomedical deep learning & WSSS clinical triage platform (<250ms inference). Live: https://thyrax.site | Repo: https://github.com/amerelfalwo/ThyraXCDSS
-- [Mnemos — Cognitive Memory & Reflection Engine for Autonomous Agents](https://amirelrefai.dev/projects/agentic-memory): Dual-tiered episodic/semantic agent memory built with LangGraph and Weaviate (<35ms recall). Repo: https://github.com/amerelfalwo/agentic_memory
-- [SQL-LLM — Text-to-SQL Laboratory & Benchmark Engine](https://amirelrefai.dev/projects/sql-llm): Fine-tuned LoRA adapter on Qwen2.5-Coder-3B achieving 89.5%+ execution accuracy. Repo: https://github.com/amerelfalwo/SQL-LLM
-- [GraphRAG — Knowledge Graph & Hierarchical RAG Pipeline](https://amirelrefai.dev/projects/graphrag-pipeline): Microsoft GraphRAG with Leiden community detection and Local/Global/DRIFT retrieval. Repo: https://github.com/amerelfalwo/graph
-- [Atlas — Enterprise Vectorless RAG & Document Intelligence](https://amirelrefai.dev/projects/pageindex-rag): Hierarchical tree-search RAG eliminating vector drift with 100% traceable citations. Repo: https://github.com/amerelfalwo/pageindex_RAG
-- [Enterprise ERP Clean Architecture System](https://amirelrefai.dev/projects/erp-clean-architecture): Modular FastAPI & PostgreSQL multi-tenant ERP backend with tenant isolation, FIFO costing, and JWT RBAC. Repo: https://github.com/amerelfalwo/ERB_System
+1. [ThyraX — Thyroid Cancer Clinical Decision Support System](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9936) — Live: https://thyrax.site | Repo: https://github.com/amerelfalwo/ThyraXCDSS
+2. [ShelfGap AI — Retail Empty Shelf & Out-of-Stock Detection](https://amirelrefai.dev/projects/6b14236fb709350c005bb821) — YOLO26s (0.677 F1@0.5, 0.739 F1@0.3) | Repo: https://github.com/amerelfalwo/shelf_gab
+3. [E-Commerce Customer Support RAG System & pgvector](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9945) — Live: https://rag-postgresql.vercel.app/ | Repo: https://github.com/amerelfalwo/RAG_PostgreSQL
+4. [SQL-LLM — Text-to-SQL Laboratory & Benchmark Engine](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9938) — Weights: https://huggingface.co/amer003100/qwen2.5-coder-3b-text-to-sql-lora | Repo: https://github.com/amerelfalwo/SQL-LLM
+5. [Atlas — Enterprise Vectorless RAG & Document Intelligence Platform](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d993a) — Live: https://vectorless-front.vercel.app | Repo: https://github.com/amerelfalwo/pageindex_RAG
+6. [Enterprise Resource Planning (ERP) Clean Architecture System](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d993b) — Live: https://erd-front.vercel.app | Repo: https://github.com/amerelfalwo/ERB_System
+7. [AI Procurement & Market Research Agent (X_Rank)](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d993d) — Repo: https://github.com/amerelfalwo/search_agent_crew
+8. [Cybersecurity AI Adversarial Phishing Simulator](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9940) — Live: https://amirelrefai-securitychatbot.hf.space | Repo: https://github.com/amerelfalwo/simulation_bot
+9. [Mnemos — Cognitive Memory & Reflection Engine for Autonomous Agents](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9937) — Live: https://rapid-geode-upm1g2t.vercel.app | Repo: https://github.com/amerelfalwo/agentic_memory
 
-## Education & Verified Credentials
+## Trainings & Internships (6)
 
-- **B.Sc. in Computer and Information Sciences (IT Major)** — Mansoura University (2022–2026), Very Good Honors. Capstone: ThyraX (Distinction).
-- **Applied Data Science, Deep Learning & MLOps Track** — Digital Egypt Pioneers Initiative (DEPI), 2026.
-- **LLMOps (Large Language Model Operations)** — DeepLearning.AI & Google Cloud, 2026.
-- **Develop Natural Language Solutions in Azure** — Microsoft Learn, 2026.
-- **AI Workflow Automation & Agentic Pipelines with n8n** — Google Developer Groups (GDG), 2026.
-- **Technical AI Training Track (Score: 99%)** — NTI & Huawei Talent Academy, 2025.
-- **CCNA Routing & Switching Track (Score: 98%)** — Digital Egypt Youth Program / Cisco, 2024.
+- **Natural Language Processing (NLP) Internship** — Elevvo (Elevvo Pathways), Active
+- **Machine Learning Engineer Intern (AI Fluent Track)** — FlyRank AI, Active
+- **LLMOps (Large Language Model Operations)** — DeepLearning.AI & Google Cloud
+- **Develop Natural Language Solutions in Azure** — Microsoft Azure / Microsoft Learn
+- **AI Workflow Automation with n8n** — Google Developer Groups (GDG)
+- **Data Science** — Digital Egypt Youth Program (DEPI)
+
+## Verified Certificates (8)
+
+- AI & Data Science - Machine Learning Engineer (DEPI & Microsoft)
+- GEN AI (Microsoft)
+- Deep Learning (NVIDIA)
+- HCIA-AI (Huawei ICT)
+- AI Track (NTI / Huawei Egypt)
+- System Analysis (Microsoft)
+- IoT Applications (NTI)
+- CCNA Routing & Switching (NTI)
