@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect, useCallback, memo } from 'react';
-import { m, useScroll, useTransform, useSpring, useMotionValueEvent } from 'framer-motion';
+import { m, useScroll, useTransform, useSpring, useMotionValue, useMotionValueEvent } from 'framer-motion';
 import { Award, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, ArrowUpRight, BookOpen } from 'lucide-react';
 
 /**
@@ -126,8 +126,10 @@ const CertificateBook = memo(function CertificateBook({
   formatDate,
 }) {
   const runwayRef = useRef(null);
+  const touchStartRef = useRef(null);
   const [isMobile, setIsMobile] = useState(false);
   const [activeSpread, setActiveSpread] = useState(0);
+  const [mobilePage, setMobilePage] = useState(0);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
@@ -141,35 +143,63 @@ const CertificateBook = memo(function CertificateBook({
   // Sheets: Cover (0) + 1 sheet per certificate (1..totalCerts)
   const totalSheets = totalCerts + 1;
 
+  // Desktop: scroll-driven progress
   const { scrollYProgress } = useScroll({
     target: runwayRef,
     offset: ['start start', 'end end'],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
+  const desktopSmoothProgress = useSpring(scrollYProgress, {
     stiffness: 150,
     damping: 26,
     mass: 0.45,
   });
 
-  // Shift closed book so Cover sits centered, then glide into centered open spread
+  // Mobile: touch-swipe driven progress (no vertical scroll lock)
+  const mobileRawProgress = useMotionValue(0);
+  const mobileSmoothProgress = useSpring(mobileRawProgress, {
+    stiffness: 170,
+    damping: 24,
+    mass: 0.4,
+  });
+
+  const smoothProgress = isMobile ? mobileSmoothProgress : desktopSmoothProgress;
+
+  // Shift closed book so Cover sits centered, then glide into centered open spread (desktop only)
   const bookShiftX = useTransform(
-    smoothProgress,
+    desktopSmoothProgress,
     [0, 1 / totalSheets, (totalSheets - 1) / totalSheets, 1],
-    isMobile ? ['0%', '0%', '0%', '0%'] : ['-25%', '0%', '0%', '0%']
+    ['-25%', '0%', '0%', '0%']
   );
 
   // Progress bar scale
-  const progressScaleX = useTransform(smoothProgress, [0, 1], [0, 1]);
+  const desktopProgressScaleX = useTransform(desktopSmoothProgress, [0, 1], [0, 1]);
+  const mobileProgressScaleX = useTransform(mobileSmoothProgress, [0, 1], [0, 1]);
+  const progressScaleX = isMobile ? mobileProgressScaleX : desktopProgressScaleX;
 
-  useMotionValueEvent(smoothProgress, 'change', (latest) => {
+  useMotionValueEvent(desktopSmoothProgress, 'change', (latest) => {
+    if (isMobile) return;
     const step = Math.min(totalSheets, Math.max(0, Math.round(latest * totalSheets)));
     setActiveSpread((prev) => (prev === step ? prev : step));
   });
 
-  // Programmatic scroll to a specific spread/page (for Prev/Next buttons & Table of Contents)
+  const goToMobilePage = useCallback(
+    (targetStep) => {
+      const clamped = Math.max(0, Math.min(totalSheets, targetStep));
+      setMobilePage(clamped);
+      setActiveSpread(clamped);
+      mobileRawProgress.set(clamped / totalSheets);
+    },
+    [totalSheets, mobileRawProgress]
+  );
+
+  // Programmatic navigation (scroll on desktop, direct 3D flip on mobile)
   const scrollToSpread = useCallback(
     (targetStep) => {
+      if (isMobile) {
+        goToMobilePage(targetStep);
+        return;
+      }
       const el = runwayRef.current;
       if (!el) return;
       const clamped = Math.max(0, Math.min(totalSheets, targetStep));
@@ -179,27 +209,81 @@ const CertificateBook = memo(function CertificateBook({
       const targetY = top + (clamped / totalSheets) * scrollable;
       window.scrollTo({ top: targetY, behavior: 'smooth' });
     },
-    [totalSheets]
+    [isMobile, goToMobilePage, totalSheets]
   );
 
-  // Runway height proportional to number of pages so each page flip feels natural
+  // Mobile touch-swipe handlers (horizontal swipe flips 3D pages; vertical scroll stays untouched)
+  const handleTouchStart = useCallback((e) => {
+    if (!isMobile || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    touchStartRef.current = { x: t.clientX, y: t.clientY, locked: null };
+  }, [isMobile]);
+
+  const handleTouchMove = useCallback((e) => {
+    if (!isMobile || !touchStartRef.current || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - touchStartRef.current.x;
+    const dy = t.clientY - touchStartRef.current.y;
+
+    if (!touchStartRef.current.locked) {
+      if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
+        touchStartRef.current.locked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      } else {
+        return;
+      }
+    }
+
+    if (touchStartRef.current.locked === 'x') {
+      const deltaPages = -dx / 240;
+      const nextProgress = Math.max(0, Math.min(1, (mobilePage + deltaPages) / totalSheets));
+      mobileRawProgress.set(nextProgress);
+    }
+  }, [isMobile, mobilePage, totalSheets, mobileRawProgress]);
+
+  const handleTouchEnd = useCallback((e) => {
+    if (!isMobile || !touchStartRef.current) return;
+    const locked = touchStartRef.current.locked;
+    const startX = touchStartRef.current.x;
+    touchStartRef.current = null;
+
+    if (locked !== 'x') return;
+    const endX = e.changedTouches[0]?.clientX ?? startX;
+    const dx = endX - startX;
+
+    if (dx < -45 && mobilePage < totalSheets) {
+      goToMobilePage(mobilePage + 1);
+    } else if (dx > 45 && mobilePage > 0) {
+      goToMobilePage(mobilePage - 1);
+    } else {
+      goToMobilePage(mobilePage);
+    }
+  }, [isMobile, mobilePage, totalSheets, goToMobilePage]);
+
+  // Runway height proportional to number of pages on desktop; natural height on mobile
   const runwayHeightVh = Math.max(260, 100 + totalSheets * 68);
 
+  const currentStep = isMobile ? mobilePage : activeSpread;
   const spreadLabel =
-    activeSpread === 0
+    currentStep === 0
       ? 'Cover'
-      : activeSpread <= totalCerts
-      ? `${String(activeSpread).padStart(2, '0')} / ${String(totalCerts).padStart(2, '0')}`
+      : currentStep <= totalCerts
+      ? `${String(currentStep).padStart(2, '0')} / ${String(totalCerts).padStart(2, '0')}`
       : 'Archive End';
 
   return (
     <div
       ref={runwayRef}
-      style={{ height: `${runwayHeightVh}vh` }}
+      style={isMobile ? undefined : { height: `${runwayHeightVh}vh` }}
       className="relative w-full"
     >
-      {/* Sticky Viewport Stage */}
-      <div className="sticky top-[var(--header-h)] h-[calc(100svh-var(--header-h))] flex flex-col justify-between py-6 sm:py-8">
+      {/* Sticky Viewport Stage on Desktop; Natural Swipe Stage on Mobile */}
+      <div
+        className={
+          isMobile
+            ? 'relative flex flex-col justify-between gap-6 py-20'
+            : 'sticky top-[var(--header-h)] h-[calc(100svh-var(--header-h))] flex flex-col justify-between py-6 sm:py-8'
+        }
+      >
         {/* Compact Section Header */}
         <div className="page-container text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-border text-xs font-medium text-foreground tracking-wide mb-2.5 bg-surface">
@@ -212,19 +296,26 @@ const CertificateBook = memo(function CertificateBook({
           </h2>
 
           <p className="text-muted text-xs sm:text-sm font-normal leading-relaxed mt-2 max-w-lg mx-auto">
-            Scroll to turn through accredited certifications and verified technical tracks.
+            {isMobile
+              ? 'Swipe left or right to flip through verified credentials.'
+              : 'Scroll to turn through accredited certifications and verified technical tracks.'}
           </p>
         </div>
 
         {/* 3D Book Stage */}
-        <div className="page-container flex-1 flex items-center justify-center min-h-0 py-4">
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          className="page-container flex-1 flex items-center justify-center min-h-0 py-4 touch-pan-y"
+        >
           <div
             style={{ perspective: '2200px' }}
             className="relative w-full max-w-[920px] flex items-center justify-center"
           >
             <m.div
               style={{
-                x: bookShiftX,
+                x: isMobile ? 0 : bookShiftX,
                 transformStyle: 'preserve-3d',
               }}
               className={`relative w-full ${
@@ -334,7 +425,7 @@ const CertificateBook = memo(function CertificateBook({
                     <div className="flex items-center justify-between text-[11px] text-white/60 pt-4 border-t border-white/10">
                       <span className="tracking-wide">{totalCerts} Credentials</span>
                       <span className="inline-flex items-center gap-1 text-white/85 font-medium">
-                        Scroll to open ↓
+                        {isMobile ? 'Swipe left to open →' : 'Scroll to open ↓'}
                       </span>
                     </div>
                   </div>
@@ -561,8 +652,8 @@ const CertificateBook = memo(function CertificateBook({
             <div className="flex items-center justify-between gap-4">
               <button
                 type="button"
-                onClick={() => scrollToSpread(activeSpread - 1)}
-                disabled={activeSpread <= 0}
+                onClick={() => scrollToSpread(currentStep - 1)}
+                disabled={currentStep <= 0}
                 aria-label="Previous page"
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-border bg-surface text-xs font-medium text-foreground hover:border-foreground/40 disabled:opacity-35 disabled:pointer-events-none transition-colors"
               >
@@ -576,8 +667,8 @@ const CertificateBook = memo(function CertificateBook({
 
               <button
                 type="button"
-                onClick={() => scrollToSpread(activeSpread + 1)}
-                disabled={activeSpread >= totalSheets}
+                onClick={() => scrollToSpread(currentStep + 1)}
+                disabled={currentStep >= totalSheets}
                 aria-label="Next page"
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-border bg-surface text-xs font-medium text-foreground hover:border-foreground/40 disabled:opacity-35 disabled:pointer-events-none transition-colors"
               >
