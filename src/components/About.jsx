@@ -1,15 +1,13 @@
 import { memo } from 'react';
 import { Layers, Sparkles, ArrowUpRight } from 'lucide-react';
-import { profile } from '../data/profile';
-import { useProjects, useAboutConfig } from '../hooks/useData';
-import { projects as staticProjects } from '../data/projects';
+import { useProjects, useAboutConfig, useSettings } from '../hooks/useData';
 
 const About = memo(() => {
   const { projects: liveProjects } = useProjects();
   const { aboutConfig } = useAboutConfig();
-  const projectCount = (liveProjects && liveProjects.length > 0)
-    ? liveProjects.length
-    : staticProjects.length;
+  const { settings } = useSettings();
+
+  const projectCount = Array.isArray(liveProjects) ? liveProjects.length : 0;
 
   const introText = aboutConfig?.intro || aboutConfig?.bio || 'I build deep learning, computer vision, and autonomous agent systems, and structure them with Clean Architecture so they stay maintainable. I have 2+ years building AI projects.';
   const statText = aboutConfig?.statDescription || 'Projects across computer vision, LLM agents, and backend systems.';
@@ -17,12 +15,13 @@ const About = memo(() => {
   const bullet2 = aboutConfig?.bullet2 || 'Focused on Clean Architecture: keeping domain logic separate from frameworks, APIs, and storage.';
   const workImage = aboutConfig?.workImage || '/about-work.webp';
   const codeImage = aboutConfig?.codeImage || '/about-code.webp';
+  const githubUrl = settings?.githubUrl || settings?.github || settings?.socialLinks?.github || 'https://github.com/amerelfalwo';
 
   return (
     <section id="about" className="py-24 sm:py-32 relative bg-transparent border-t border-border/60">
       <div className="page-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
-          
+
           {/* ── Left Column (4 cols): Profile Headline & Intro ── */}
           <div className="lg:col-span-4 flex flex-col justify-between h-full text-start pt-2">
             <div>
@@ -92,7 +91,7 @@ const About = memo(() => {
 
               {/* Bottom-End Link Arrow: never over code, visible on hover/focus on desktop and always on touch */}
               <a
-                href={profile.links.github}
+                href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open GitHub profile"

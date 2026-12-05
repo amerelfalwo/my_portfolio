@@ -71,20 +71,18 @@ const Contact = memo(() => {
   const { settings } = useSettings();
 
   const getSocialList = () => {
-    const gh = settings?.githubUrl || settings?.github || settings?.socialLinks?.github || contactData?.github || 'https://github.com/amerelfalwo';
-    const li = settings?.linkedinUrl || settings?.linkedin || settings?.socialLinks?.linkedin || contactData?.linkedin || 'https://www.linkedin.com/in/amir-elrefai-b3a3212b8/?isSelfProfile=true';
-    const fb = settings?.facebook || settings?.socialLinks?.facebook || contactData?.facebook || 'https://www.facebook.com/amir.elref3i';
-    const ig = settings?.instagram || settings?.socialLinks?.instagram || contactData?.instagram || 'https://www.instagram.com/amir.elref3i/';
+    const gh = settings?.githubUrl || settings?.github || settings?.socialLinks?.github || contactData?.github;
+    const li = settings?.linkedinUrl || settings?.linkedin || settings?.socialLinks?.linkedin || contactData?.linkedin;
+    const fb = settings?.facebook || settings?.socialLinks?.facebook || contactData?.facebook;
+    const ig = settings?.instagram || settings?.socialLinks?.instagram || contactData?.instagram;
     const tw = settings?.twitterUrl || settings?.twitter || settings?.socialLinks?.twitter || contactData?.xTwitter;
     const kh = settings?.khamsat || contactData?.khamsat;
 
-    const s = [
-      { name: "LinkedIn", icon: <Linkedin size={18} />, href: li },
-      { name: "GitHub", icon: <Github size={18} />, href: gh },
-      { name: "Facebook", icon: <Facebook size={18} />, href: fb },
-      { name: "Instagram", icon: <Instagram size={18} />, href: ig }
-    ];
-
+    const s = [];
+    if (li) s.push({ name: "LinkedIn", icon: <Linkedin size={18} />, href: li });
+    if (gh) s.push({ name: "GitHub", icon: <Github size={18} />, href: gh });
+    if (fb) s.push({ name: "Facebook", icon: <Facebook size={18} />, href: fb });
+    if (ig) s.push({ name: "Instagram", icon: <Instagram size={18} />, href: ig });
     if (tw) s.push({ name: "X (Twitter)", icon: <Twitter size={18} />, href: tw });
     if (kh) s.push({ name: "Khamsat", icon: <Briefcase size={18} />, href: kh });
 
@@ -92,10 +90,10 @@ const Contact = memo(() => {
   };
 
   const socials = getSocialList();
-  const emailValue = settings?.email || contactData?.email || 'amir.elrefai.dev@gmail.com';
-  const phoneRaw = settings?.phone || contactData?.phone || '+201023524477';
+  const emailValue = settings?.email || contactData?.email || '';
+  const phoneRaw = settings?.phone || contactData?.phone || '';
   const phoneClean = phoneRaw.replace(/[^0-9]/g, '');
-  const waUrl = `https://wa.me/${phoneClean.startsWith('0') ? '2' + phoneClean : phoneClean}`;
+  const waUrl = phoneClean ? `https://wa.me/${phoneClean.startsWith('0') ? '2' + phoneClean : phoneClean}` : '';
 
   return (
     <section id="contact" className="py-24 sm:py-32 relative overflow-hidden bg-transparent border-t border-border/60">

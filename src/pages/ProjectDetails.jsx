@@ -2,7 +2,6 @@ import { useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { useProjects } from '../hooks/useData';
-import { projects as fallbackProjects } from '../data/projects';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
@@ -35,68 +34,28 @@ const ProjectDetails = () => {
     window.scrollTo(0, 0);
   }, [id]);
 
-  const MONGO_ID_ORDER = [
-  '6ad9ac7eb1b2b6ec8a3d9936',
-  '6ad9ac7eb1b2b6ec8a3d9937',
-  '6ad9ac7eb1b2b6ec8a3d9938',
-  '6ad9ac7eb1b2b6ec8a3d9939',
-  '6ad9ac7eb1b2b6ec8a3d993a',
-  '6ad9ac7eb1b2b6ec8a3d993b',
-  '6ad9ac7eb1b2b6ec8a3d993c',
-  '6ad9ac7eb1b2b6ec8a3d993d',
-  '6ad9ac7eb1b2b6ec8a3d993e',
-  '6ad9ac7eb1b2b6ec8a3d993f',
-  '6ad9ac7eb1b2b6ec8a3d9940',
-  '6ad9ac7eb1b2b6ec8a3d9941',
-  '6ad9ac7eb1b2b6ec8a3d9942',
-  '6ad9ac7eb1b2b6ec8a3d9943',
-  '6ad9ac7eb1b2b6ec8a3d9944',
-  '6ad9ac7eb1b2b6ec8a3d9945',
-  '6ad9ac7eb1b2b6ec8a3d9946',
-  '6ad9ac7eb1b2b6ec8a3d9947',
-  '6ad9ac7eb1b2b6ec8a3d9948',
-];
-
-// Find project dynamically from API data or static fallback data
+  // Find project dynamically from MongoDB API data
   const project = useMemo(() => {
-    if (!id) return null;
-    const pool = (apiProjects && apiProjects.length > 0) ? apiProjects : fallbackProjects;
+    if (!id || !Array.isArray(apiProjects) || apiProjects.length === 0) return null;
 
-    // 1. Direct match by id, _id, or title slug in active pool
-    let match = pool.find(p =>
-      p.id === id ||
-      p._id === id ||
-      p.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-') === id
-    );
-
-    // 2. Fallback to static list if not found in active pool
-    if (!match && pool !== fallbackProjects) {
-      match = fallbackProjects.find(p =>
+    // 1. Direct match by id, _id, or title slug
+    let match = apiProjects.find(
+      (p) =>
         p.id === id ||
         p._id === id ||
         p.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-') === id
-      );
-    }
+    );
 
-    // 3. Fallback match by MongoDB ID index in fallbackProjects
+    // 2. Keyword/fuzzy title match
     if (!match) {
-      const mongoIdx = MONGO_ID_ORDER.indexOf(id.toLowerCase());
-      if (mongoIdx !== -1 && fallbackProjects[mongoIdx]) {
-        match = fallbackProjects[mongoIdx];
-      }
-    }
-
-    // 4. Keyword/fuzzy title match
-    if (!match) {
-      match = pool.find(p => p.title?.toLowerCase().includes(id.toLowerCase())) ||
-              fallbackProjects.find(p => p.title?.toLowerCase().includes(id.toLowerCase()));
+      match = apiProjects.find((p) => p.title?.toLowerCase().includes(id.toLowerCase()));
     }
 
     if (!match) return null;
 
     return {
       ...match,
-      tags: match.tags || match.caseStudy?.stack || match.techStack || []
+      tags: match.tags || match.caseStudy?.stack || match.techStack || [],
     };
   }, [id, apiProjects]);
 

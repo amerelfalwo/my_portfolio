@@ -1,23 +1,20 @@
 import { ArrowDown } from 'lucide-react';
 import { memo } from 'react';
 import { useProjects, useSettings } from '../hooks/useData';
-import { profile } from '../data/profile';
-import { projects as staticProjects } from '../data/projects';
 
 const Hero = memo(() => {
   const { projects: liveProjects } = useProjects();
   const { settings } = useSettings();
 
-  const name = settings?.fullName || settings?.name || profile.name;
-  const jobTitle = settings?.jobTitle || 'AI Engineer & Systems Analyst';
-  const resumeUrl = settings?.resumeUrl || settings?.cvUrl || profile.links.resume;
-  const githubUrl = settings?.githubUrl || settings?.socialLinks?.github || profile.links.github;
-  const heroImage = settings?.heroImage || settings?.profileImageUrl || '/hero.webp';
-
-  // Derive project count dynamically from projects data
-  const projectCount = (liveProjects && liveProjects.length > 0)
-    ? liveProjects.length
-    : staticProjects.length;
+  const name = settings?.fullName || settings?.name || '';
+  const jobTitle = settings?.jobTitle || settings?.title || '';
+  const resumeUrl = settings?.resumeUrl || settings?.cvUrl || '';
+  const githubUrl = settings?.githubUrl || settings?.github || settings?.socialLinks?.github || '';
+  const heroImage = settings?.heroImage || settings?.profileImageUrl || '';
+  const projectCount = Array.isArray(liveProjects) ? liveProjects.length : 0;
+  const secondaryStat = Array.isArray(settings?.heroStats) && settings.heroStats.length > 1
+    ? settings.heroStats[1]
+    : null;
 
   return (
     <section
@@ -27,10 +24,10 @@ const Hero = memo(() => {
       {/* ── Left Vertical Margin Rail ── */}
       <div className="hidden lg:flex absolute start-0 top-0 bottom-0 w-16 xl:w-20 border-e border-border flex-col justify-between items-center py-8 pointer-events-none z-20">
         <span className="text-xs text-muted font-normal [writing-mode:vertical-rl] rotate-180">
-          AI Engineer
+          {jobTitle}
         </span>
         <span className="text-xs text-muted font-normal [writing-mode:vertical-rl] rotate-180">
-          2026
+          {new Date().getFullYear()}
         </span>
       </div>
 
@@ -54,14 +51,16 @@ const Hero = memo(() => {
                 </div>
               </div>
 
-              <div>
-                <div className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extralight tracking-tight text-foreground leading-none">
-                  +2
+              {secondaryStat && (
+                <div>
+                  <div className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extralight tracking-tight text-foreground leading-none">
+                    {secondaryStat.title}
+                  </div>
+                  <div className="text-xs sm:text-sm text-muted mt-2 font-normal leading-tight max-w-[130px]">
+                    {secondaryStat.description}
+                  </div>
                 </div>
-                <div className="text-xs sm:text-sm text-muted mt-2 font-normal leading-tight max-w-[130px]">
-                  Years building<br />AI projects
-                </div>
-              </div>
+              )}
             </div>
 
             {/* Row 2: Flexible empty space */}
@@ -75,44 +74,52 @@ const Hero = memo(() => {
               </h1>
 
               {/* Subtitle with Dash */}
-              <p className="text-base sm:text-lg text-foreground font-normal tracking-wide mt-3 sm:mt-4">
-                — I&apos;m {name}, an {jobTitle}.
-              </p>
+              {(name || jobTitle) && (
+                <p className="text-base sm:text-lg text-foreground font-normal tracking-wide mt-3 sm:mt-4">
+                  — {name ? `I'm ${name}` : ''}{name && jobTitle ? `, ${jobTitle}` : jobTitle}
+                </p>
+              )}
 
               {/* Desktop CTAs */}
               <div className="mt-5 lg:mt-6 hidden lg:flex items-center gap-6">
-                <a
-                  href={resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-surface text-xs font-medium hover:opacity-90 transition-opacity"
-                >
-                  <span>Download CV</span>
-                  <span className="inline-block rtl:-scale-x-100" aria-hidden="true">→</span>
-                </a>
+                {resumeUrl && (
+                  <a
+                    href={resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-surface text-xs font-medium hover:opacity-90 transition-opacity"
+                  >
+                    <span>Download CV</span>
+                    <span className="inline-block rtl:-scale-x-100" aria-hidden="true">→</span>
+                  </a>
+                )}
 
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-medium text-foreground underline underline-offset-4 hover:text-muted transition-colors"
-                >
-                  View GitHub <span className="inline-block rtl:-scale-x-100" aria-hidden="true">↗</span>
-                </a>
+                {githubUrl && (
+                  <a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-medium text-foreground underline underline-offset-4 hover:text-muted transition-colors"
+                  >
+                    View GitHub <span className="inline-block rtl:-scale-x-100" aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
 
               {/* Mobile-only "Download CV" pill under Subtitle */}
-              <div className="mt-5 block lg:hidden">
-                <a
-                  href={resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-surface text-foreground text-xs font-medium hover:bg-foreground hover:text-surface transition-colors"
-                >
-                  <span>Download CV</span>
-                  <span className="inline-block rtl:-scale-x-100" aria-hidden="true">→</span>
-                </a>
-              </div>
+              {resumeUrl && (
+                <div className="mt-5 block lg:hidden">
+                  <a
+                    href={resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-surface text-foreground text-xs font-medium hover:bg-foreground hover:text-surface transition-colors"
+                  >
+                    <span>Download CV</span>
+                    <span className="inline-block rtl:-scale-x-100" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              )}
             </div>
 
             {/* Flexible empty space before scroll down */}
@@ -133,15 +140,17 @@ const Hero = memo(() => {
 
           {/* Right Column (6 cols, 50% width): Studio Portrait, flush to bottom border */}
           <div className="lg:col-span-6 relative flex items-end justify-center self-end w-full h-full overflow-visible">
-            <img
-              src={heroImage}
-              alt={name}
-              width="646"
-              height="680"
-              className="w-full lg:w-auto h-auto max-h-[55vh] sm:max-h-[65vh] lg:max-h-[86%] lg:h-[86%] object-contain object-bottom select-none pointer-events-none lg:scale-110 xl:scale-115 2xl:scale-120 origin-bottom"
-              fetchPriority="high"
-              decoding="async"
-            />
+            {heroImage && (
+              <img
+                src={heroImage}
+                alt={name}
+                width="646"
+                height="680"
+                className="w-full lg:w-auto h-auto max-h-[55vh] sm:max-h-[65vh] lg:max-h-[86%] lg:h-[86%] object-contain object-bottom select-none pointer-events-none lg:scale-110 xl:scale-115 2xl:scale-120 origin-bottom"
+                fetchPriority="high"
+                decoding="async"
+              />
+            )}
           </div>
 
         </div>

@@ -63,46 +63,22 @@ export function useCertificates() {
   };
 }
 
-import { projects as fallbackProjects } from '../data/projects';
-
-const DEFAULT_SETTINGS = {
-  fullName: 'AMIR ELREFAI',
-  name: 'AMIR ELREFAI',
-  bio: 'Building Next-Generation Autonomous AI Agents, Deep Neural Networks, and High-Performance Multimodal Computer Vision Systems.',
-  profileImageUrl: '/hero.webp',
-  heroImage: '/hero.webp',
-  siteLogoUrl: '/icon-classic.svg',
-  siteTitle: 'Amir Elrefai | AI Engineer',
-  resumeUrl: 'https://drive.google.com/file/d/1EwA9JlGdJhmg2H5YR6u9ld8l8jKCfrnd/view?usp=sharing',
-  githubUrl: 'https://github.com/amerelfalwo',
-  typewriterWords: [
-    'Computer Vision • Deep Learning • GenAI',
-    'Neural Networks • Multi-Modal RAG',
-    'Autonomous AI Systems & Agents'
-  ],
-  heroStats: [
-    { title: String(fallbackProjects.length), description: 'Projects', iconName: 'Code' },
-    { title: '2+', description: 'Years building AI projects', iconName: 'Brain' }
-  ]
-};
-
 /**
  * Custom hook to fetch settings document.
  */
 export function useSettings() {
-  const { data, error, isValidating, mutate } = useSWR(`${API_BASE}/settings`, fetcher, {
-    fallbackData: DEFAULT_SETTINGS,
-    revalidateOnFocus: false,
+  const { data, error, isLoading, isValidating, mutate } = useSWR(`${API_BASE}/settings`, fetcher, {
+    revalidateOnFocus: true,
     revalidateOnReconnect: true,
-    dedupingInterval: 60000,
+    dedupingInterval: 10000,
   });
 
   // Settings can return an object or array of settings
   const settings = Array.isArray(data) ? data[0] : data;
 
   return {
-    settings: settings || DEFAULT_SETTINGS,
-    isLoading: false,
+    settings: settings || null,
+    isLoading,
     isError: error,
     error,
     isValidating,

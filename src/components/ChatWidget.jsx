@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, memo } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
-import { MessageSquare, X, Send, RotateCcw } from 'lucide-react';
+import { X, Send, RotateCcw } from 'lucide-react';
+import ChatCompanion from './ChatCompanion';
 
 const SUGGESTIONS = [
   {
@@ -217,6 +218,11 @@ const ChatWidget = memo(() => {
     handleSend();
   };
 
+  const handleCompanionQuestion = (question) => {
+    setIsOpen(true);
+    handleSend(question);
+  };
+
   return (
     <div className="fixed bottom-4 end-4 sm:bottom-6 sm:end-6 z-40 flex flex-col items-end pointer-events-none">
       {/* Chat Dialog Window */}
@@ -348,17 +354,16 @@ const ChatWidget = memo(() => {
         )}
       </AnimatePresence>
 
-      {/* Floating Trigger Button */}
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? 'Close chat' : 'Ask Amir'}
-        aria-expanded={isOpen}
-        className="pointer-events-auto w-12 h-12 rounded-full bg-foreground text-surface hover:opacity-90 transition-opacity flex items-center justify-center cursor-pointer"
-      >
-        {isOpen ? <X size={20} /> : <MessageSquare size={20} />}
-      </button>
+      {/* Interactive Floating AI Companion Character */}
+      <ChatCompanion
+        isOpen={isOpen}
+        isThinking={isLoading}
+        onToggle={() => setIsOpen((prev) => !prev)}
+        onSelectQuestion={handleCompanionQuestion}
+        onTriggerNode={(node) => {
+          triggerRef.current = node;
+        }}
+      />
     </div>
   );
 });

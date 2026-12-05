@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { Plus, Search, Edit2, Trash2, Sparkles, ExternalLink } from 'lucide-react';
 import { useSkills } from '../../hooks/useData';
 import { useAdminCrud } from '../../hooks/useAdminCrud';
-import { getToolIconUrl } from '../../utils/getToolIcon';
+import { getToolIconUrl, resolveSkillIconUrl } from '../../utils/getToolIcon';
 import {
   Button,
   Input,
@@ -117,7 +117,7 @@ export default function ManageSkills() {
       ...prev,
       name: val,
       category: prev.category === 'ai_ml' && val.trim() ? autoCat : prev.category,
-      icon: !prev.icon || prev.icon.includes('devicon') || prev.icon.includes('simpleicons') ? autoIcon : prev.icon,
+      icon: !prev.icon || prev.icon.startsWith('/icons/') || prev.icon.includes('devicon') || prev.icon.includes('simpleicons') ? autoIcon : prev.icon,
     }));
   };
 
@@ -243,7 +243,7 @@ export default function ManageSkills() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {filteredSkills.map((skill) => {
-            const iconUrl = skill.icon || getToolIconUrl(skill.name);
+            const iconUrl = resolveSkillIconUrl(skill.name, skill.icon);
             const catLabel = CATEGORIES.find((c) => c.value === skill.category)?.label || skill.category || 'Skill';
 
             return (
@@ -377,7 +377,7 @@ export default function ManageSkills() {
             {form.icon && (
               <div className="mt-2 flex items-center gap-2 p-2 rounded-lg border border-border bg-surface-muted">
                 <img
-                  src={form.icon}
+                  src={resolveSkillIconUrl(form.name, form.icon)}
                   alt="Preview"
                   className="w-5 h-5 object-contain grayscale shrink-0"
                   onError={(e) => {

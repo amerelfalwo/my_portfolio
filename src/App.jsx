@@ -17,6 +17,7 @@ const About = React.lazy(() => import('./components/About'));
 const Skills = React.lazy(() => import('./components/Skills'));
 const Projects = React.lazy(() => import('./components/Projects'));
 const Education = React.lazy(() => import('./components/Education'));
+const Trainings = React.lazy(() => import('./components/Trainings'));
 const Contact = React.lazy(() => import('./components/Contact'));
 const ProjectDetails = React.lazy(() => import('./pages/ProjectDetails'));
 
@@ -44,7 +45,7 @@ const SectionLoader = () => (
 
 function Portfolio() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden">
+    <div className="relative min-h-screen overflow-x-clip">
       <PageLoader />
       <GlobalBackground />
       <Navbar />
@@ -53,6 +54,11 @@ function Portfolio() {
         <LazySection minHeight="500px">
           <Suspense fallback={<SectionLoader />}>
             <About />
+          </Suspense>
+        </LazySection>
+        <LazySection minHeight="500px">
+          <Suspense fallback={<SectionLoader />}>
+            <Trainings />
           </Suspense>
         </LazySection>
         <LazySection minHeight="600px">

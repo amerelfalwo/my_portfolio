@@ -2,14 +2,14 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 import { useSettings } from '../hooks/useData';
-import { profile } from '../data/profile';
 
 const spring = { type: 'spring', stiffness: 260, damping: 25 };
 
 const NAV_LINKS = [
   { name: 'About', href: '/#about' },
-  { name: 'Projects', href: '/#projects' },
+  { name: 'Trainings', href: '/#trainings' },
   { name: 'Skills', href: '/#skills' },
+  { name: 'Projects', href: '/#projects' },
   { name: 'Certificates', href: '/#education' },
 ];
 
@@ -24,10 +24,10 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const siteTitle = settings?.siteTitle || `${profile.name} | ${profile.title}`;
-  const siteLogoUrl = (settings?.siteLogoUrl && !settings.siteLogoUrl.includes('nszvb6wnbfzyfcuvvt7n') && !settings.siteLogoUrl.includes('logo.webp'))
-    ? settings.siteLogoUrl
-    : '/icon-classic.svg';
+  const brandName = settings?.fullName || settings?.name || settings?.logoText || '';
+  const siteTitle = settings?.siteTitle || (brandName ? `${brandName}${settings?.jobTitle ? ` | ${settings.jobTitle}` : ''}` : '');
+  const siteLogoUrl = settings?.siteLogoUrl || '/icon-classic.svg';
+  const resumeUrl = settings?.resumeUrl || settings?.cvUrl || '';
 
   useEffect(() => {
     if (siteTitle) {
@@ -52,11 +52,11 @@ const Navbar = () => {
         <a
           href="/#"
           className="flex items-center group"
-          aria-label={`${profile.name} Home`}
+          aria-label={brandName ? `${brandName} Home` : 'Home'}
         >
           <img
             src={siteLogoUrl}
-            alt={profile.name}
+            alt={brandName || 'Logo'}
             className="h-8 w-auto rounded-lg transition-transform group-hover:scale-105"
             onError={(e) => { e.currentTarget.style.display = 'none'; }}
           />
@@ -119,7 +119,7 @@ const Navbar = () => {
             >
               <div className="flex items-center justify-between pb-6 border-b border-border">
                 <span className="text-sm font-semibold text-foreground tracking-tight">
-                  {profile.name}
+                  {brandName}
                 </span>
                 <button
                   type="button"
@@ -145,16 +145,18 @@ const Navbar = () => {
               </div>
 
               <div className="mt-auto pt-6 border-t border-border flex flex-col gap-2.5">
-                <a
-                  href={profile.links.resume}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-1.5 bg-surface text-foreground border border-border rounded-full py-2.5 text-sm font-medium hover:bg-surface-muted transition-colors"
-                  onClick={() => setIsOpen(false)}
-                >
-                  <span>Download CV</span>
-                  <span className="inline-block rtl:-scale-x-100 ms-0.5 text-xs" aria-hidden="true">→</span>
-                </a>
+                {resumeUrl && (
+                  <a
+                    href={resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-1.5 bg-surface text-foreground border border-border rounded-full py-2.5 text-sm font-medium hover:bg-surface-muted transition-colors"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <span>Download CV</span>
+                    <span className="inline-block rtl:-scale-x-100 ms-0.5 text-xs" aria-hidden="true">→</span>
+                  </a>
+                )}
 
                 <a
                   href="/#contact"

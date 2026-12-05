@@ -94,9 +94,9 @@ export default function ManageTrainings() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-border">
         <div>
-          <h1 className="text-2xl font-light tracking-tight text-foreground">Trainings & Bootcamps (Dormant)</h1>
+          <h1 className="text-2xl font-light tracking-tight text-foreground">Trainings &amp; Programs</h1>
           <p className="text-sm text-muted mt-1">
-            Manage technical training programs and bootcamp records. Note: Trainings section is dormant on the light public site.
+            Manage technical training programs, internships, and bootcamp records displayed on the public site.
           </p>
         </div>
 
