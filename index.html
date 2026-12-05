@@ -254,8 +254,19 @@
   </head>
   <body>
     <div id="root">
-      <!-- Static semantic fallback rendered immediately for non-JS AI crawlers & search engines; seamlessly replaced on React mount -->
-      <main style="max-width:72rem;margin:0 auto;padding:3rem 1.5rem;font-family:Inter,system-ui,sans-serif;color:#222;background:#F8F8F8;">
+      <!-- Instant first-frame minimal loader (prevents any flash before React mounts) -->
+      <div style="position:fixed;inset:0;z-index:9999;background:#ffffff;display:flex;align-items:center;justify-content:center;padding:1.5rem;font-family:Inter,system-ui,sans-serif;color:#222222;">
+        <div style="text-align:center;max-width:24rem;width:100%;">
+          <div style="font-size:2.25rem;font-weight:300;letter-spacing:-0.02em;line-height:1.1;">Amir Elrefai</div>
+          <div style="font-size:0.875rem;color:#5F5F5F;margin-top:0.5rem;">AI Engineer &amp; Systems Analyst</div>
+          <div style="height:2px;width:14rem;margin:1.5rem auto 0;background:rgba(0,0,0,0.08);border-radius:9999px;overflow:hidden;">
+            <div style="height:100%;width:18%;background:#222222;border-radius:9999px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Static semantic content for non-JS AI crawlers & search engines (visually hidden to prevent FOUC; replaced on React mount) -->
+      <main style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
         <header>
           <h1>Amir Elrefai (أمير الرفاعي) — AI Engineer</h1>
           <p>
