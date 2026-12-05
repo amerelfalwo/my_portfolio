@@ -86,4 +86,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api
 
-Sitemap: https://amirelrefai.dev/sitemap.xml
+Sitemap: https://amir-elrifai.vercel.app/sitemap.xml

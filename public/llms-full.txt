@@ -1,7 +1,7 @@
 # Amir Elrefai (أمير الرفاعي) — Complete AI Engineering Portfolio & Knowledge Reference
 
-> Canonical URL: https://amirelrefai.dev/
-> Summary Index: https://amirelrefai.dev/llms.txt
+> Canonical URL: https://amir-elrifai.vercel.app/
+> Summary Index: https://amir-elrifai.vercel.app/llms.txt
 > Last Updated: 2026-12-05
 
 ## 1. Identity & Profile
@@ -10,7 +10,7 @@
 - **Role**: AI Engineer — Deep Learning, Computer Vision, Generative AI & Clean Architecture Systems
 - **Education**: B.Sc. in Computer and Information Sciences (Information Technology Major), Mansoura University (2022–2026), Grade: Very Good.
 - **Verified Links**:
-  - Portfolio: https://amirelrefai.dev/
+  - Portfolio: https://amir-elrifai.vercel.app/
   - GitHub: https://github.com/amerelfalwo
   - LinkedIn: https://www.linkedin.com/in/amir-elrefai-b3a3212b8/
   - Email: amir.elrefai.dev@gmail.com
@@ -45,47 +45,47 @@
 
 ## 4. All 9 Live Portfolio Projects
 
-1. **ThyraX — Thyroid Cancer Clinical Decision Support System** (`https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9936`)
+1. **ThyraX — Thyroid Cancer Clinical Decision Support System** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9936`)
    - Category: Medical AI & Computer Vision | Stack: PyTorch, FastAPI, ONNX Runtime, Docker, RabbitMQ, Celery, Redis
    - Summary: Multi-modal diagnostic pipeline across 11,545 thyroid ultrasound scans (ThyroidXL), benchmarking Attention U-Net (0.83 Dice), EfficientNet-B4 (95% accuracy), and FNAC CNN (~96% val accuracy, AUC ~0.99), cutting repeat latency from ~34s to ~6s.
    - Live: https://thyrax.site | Repo: https://github.com/amerelfalwo/ThyraXCDSS
 
-2. **ShelfGap AI — Retail Empty Shelf & Out-of-Stock Detection** (`https://amirelrefai.dev/projects/6b14236fb709350c005bb821`)
+2. **ShelfGap AI — Retail Empty Shelf & Out-of-Stock Detection** (`https://amir-elrifai.vercel.app/projects/6b14236fb709350c005bb821`)
    - Category: Computer Vision & Object Detection | Stack: Python, PyTorch, YOLO26s, Ultralytics, FastAPI, Roboflow
    - Summary: Fine-tuned YOLO26s detector at 960px resolution achieving 0.677 F1@0.5 and 0.739 F1@0.3 (+2.2x over zero-shot WeVisOne-VL baselines) with an interactive Arabic RTL FastAPI demo.
    - Repo: https://github.com/amerelfalwo/shelf_gab
 
-3. **E-Commerce Customer Support RAG System & pgvector** (`https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9945`)
+3. **E-Commerce Customer Support RAG System & pgvector** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9945`)
    - Category: Generative AI & Databases | Stack: Python, PostgreSQL, pgvector, RAG, LangChain, FastAPI
    - Summary: Production RAG backend with PostgreSQL pgvector HNSW indexing and hybrid sparse-dense search.
    - Live: https://rag-postgresql.vercel.app/ | Repo: https://github.com/amerelfalwo/RAG_PostgreSQL
 
-4. **SQL-LLM — Text-to-SQL Laboratory & Benchmark Engine** (`https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9938`)
+4. **SQL-LLM — Text-to-SQL Laboratory & Benchmark Engine** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9938`)
    - Category: LLM Fine-Tuning & Evaluation | Stack: Qwen2.5-Coder-3B, LoRA/PEFT, FastAPI, Next.js, sqlglot
    - Summary: Fine-tuned LoRA adapter lifting execution accuracy from 57.0% to 69.5% and valid SQL from 89.5% to 97.5% (77.5% on 40-question Chinook benchmark).
    - Weights: https://huggingface.co/amer003100/qwen2.5-coder-3b-text-to-sql-lora | Repo: https://github.com/amerelfalwo/SQL-LLM
 
-5. **Atlas — Enterprise Vectorless RAG & Document Intelligence Platform** (`https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d993a`)
+5. **Atlas — Enterprise Vectorless RAG & Document Intelligence Platform** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993a`)
    - Category: Generative AI & LLMs | Stack: FastAPI, React, PostgreSQL, FastMCP, Groq, Docker
    - Summary: Tree-based hierarchical Vectorless RAG achieving 87.7% answer correctness, 90.7% faithfulness, and 1.8s avg latency without embeddings or chunking.
    - Live: https://vectorless-front.vercel.app | Repo: https://github.com/amerelfalwo/pageindex_RAG
 
-6. **Enterprise Resource Planning (ERP) Clean Architecture System** (`https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d993b`)
+6. **Enterprise Resource Planning (ERP) Clean Architecture System** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993b`)
    - Category: Software Architecture & FastAPI | Stack: Python, FastAPI, Clean Architecture, PostgreSQL, Docker, React
    - Summary: Multi-tenant ERP backend with tenant isolation, FIFO inventory costing, and JWT RBAC.
    - Live: https://erd-front.vercel.app | Repo: https://github.com/amerelfalwo/ERB_System
 
-7. **AI Procurement & Market Research Agent (X_Rank)** (`https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d993d`)
+7. **AI Procurement & Market Research Agent (X_Rank)** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993d`)
    - Category: Autonomous Multi-Agent AI | Stack: CrewAI, Google Gemini, Python, Tavily API, ScrapegraphAI, Groq
    - Summary: 4-agent CrewAI pipeline compiling multi-vendor procurement reports in under 3 minutes with strict Pydantic schemas.
    - Repo: https://github.com/amerelfalwo/search_agent_crew
 
-8. **Cybersecurity AI Adversarial Phishing Simulator** (`https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9940`)
+8. **Cybersecurity AI Adversarial Phishing Simulator** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9940`)
    - Category: AI Security & Simulation | Stack: Python, Conversational AI, FastAPI, LLMs, Cybersecurity
    - Summary: Bilingual (Arabic & English) LLM simulator training enterprise teams against social engineering and spear-phishing.
    - Live: https://amirelrefai-securitychatbot.hf.space | Repo: https://github.com/amerelfalwo/simulation_bot
 
-9. **Mnemos — Cognitive Memory & Reflection Engine for Autonomous Agents** (`https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9937`)
+9. **Mnemos — Cognitive Memory & Reflection Engine for Autonomous Agents** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9937`)
    - Category: Autonomous Agents & Cognitive AI | Stack: LangGraph, Weaviate Cloud, FastAPI, Next.js, TypeScript, Docker
    - Summary: CoALA-based 4-layer agent memory (Working, Episodic, Semantic, Procedural) with prompt-injection guardrails and live memory-topology graph.
    - Live: https://rapid-geode-upm1g2t.vercel.app | Repo: https://github.com/amerelfalwo/agentic_memory

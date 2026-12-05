@@ -2,8 +2,8 @@
 
 > Amir Elrefai is an AI Engineer specializing in Deep Learning, Computer Vision, Generative AI, Autonomous Multi-Agent Systems, RAG Architectures, and Clean Architecture backends (FastAPI, PostgreSQL).
 
-- Website: https://amirelrefai.dev/
-- Full LLM Knowledge Profile: https://amirelrefai.dev/llms-full.txt
+- Website: https://amir-elrifai.vercel.app/
+- Full LLM Knowledge Profile: https://amir-elrifai.vercel.app/llms-full.txt
 - GitHub: https://github.com/amerelfalwo
 - LinkedIn: https://www.linkedin.com/in/amir-elrefai-b3a3212b8/
 - Email: amir.elrefai.dev@gmail.com
@@ -18,15 +18,15 @@
 
 ## Live Projects (9 Verified Engineering Projects)
 
-1. [ThyraX — Thyroid Cancer Clinical Decision Support System](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9936) — Live: https://thyrax.site | Repo: https://github.com/amerelfalwo/ThyraXCDSS
-2. [ShelfGap AI — Retail Empty Shelf & Out-of-Stock Detection](https://amirelrefai.dev/projects/6b14236fb709350c005bb821) — YOLO26s (0.677 F1@0.5, 0.739 F1@0.3) | Repo: https://github.com/amerelfalwo/shelf_gab
-3. [E-Commerce Customer Support RAG System & pgvector](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9945) — Live: https://rag-postgresql.vercel.app/ | Repo: https://github.com/amerelfalwo/RAG_PostgreSQL
-4. [SQL-LLM — Text-to-SQL Laboratory & Benchmark Engine](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9938) — Weights: https://huggingface.co/amer003100/qwen2.5-coder-3b-text-to-sql-lora | Repo: https://github.com/amerelfalwo/SQL-LLM
-5. [Atlas — Enterprise Vectorless RAG & Document Intelligence Platform](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d993a) — Live: https://vectorless-front.vercel.app | Repo: https://github.com/amerelfalwo/pageindex_RAG
-6. [Enterprise Resource Planning (ERP) Clean Architecture System](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d993b) — Live: https://erd-front.vercel.app | Repo: https://github.com/amerelfalwo/ERB_System
-7. [AI Procurement & Market Research Agent (X_Rank)](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d993d) — Repo: https://github.com/amerelfalwo/search_agent_crew
-8. [Cybersecurity AI Adversarial Phishing Simulator](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9940) — Live: https://amirelrefai-securitychatbot.hf.space | Repo: https://github.com/amerelfalwo/simulation_bot
-9. [Mnemos — Cognitive Memory & Reflection Engine for Autonomous Agents](https://amirelrefai.dev/projects/6ad9ac7eb1b2b6ec8a3d9937) — Live: https://rapid-geode-upm1g2t.vercel.app | Repo: https://github.com/amerelfalwo/agentic_memory
+1. [ThyraX — Thyroid Cancer Clinical Decision Support System](https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9936) — Live: https://thyrax.site | Repo: https://github.com/amerelfalwo/ThyraXCDSS
+2. [ShelfGap AI — Retail Empty Shelf & Out-of-Stock Detection](https://amir-elrifai.vercel.app/projects/6b14236fb709350c005bb821) — YOLO26s (0.677 F1@0.5, 0.739 F1@0.3) | Repo: https://github.com/amerelfalwo/shelf_gab
+3. [E-Commerce Customer Support RAG System & pgvector](https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9945) — Live: https://rag-postgresql.vercel.app/ | Repo: https://github.com/amerelfalwo/RAG_PostgreSQL
+4. [SQL-LLM — Text-to-SQL Laboratory & Benchmark Engine](https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9938) — Weights: https://huggingface.co/amer003100/qwen2.5-coder-3b-text-to-sql-lora | Repo: https://github.com/amerelfalwo/SQL-LLM
+5. [Atlas — Enterprise Vectorless RAG & Document Intelligence Platform](https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993a) — Live: https://vectorless-front.vercel.app | Repo: https://github.com/amerelfalwo/pageindex_RAG
+6. [Enterprise Resource Planning (ERP) Clean Architecture System](https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993b) — Live: https://erd-front.vercel.app | Repo: https://github.com/amerelfalwo/ERB_System
+7. [AI Procurement & Market Research Agent (X_Rank)](https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993d) — Repo: https://github.com/amerelfalwo/search_agent_crew
+8. [Cybersecurity AI Adversarial Phishing Simulator](https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9940) — Live: https://amirelrefai-securitychatbot.hf.space | Repo: https://github.com/amerelfalwo/simulation_bot
+9. [Mnemos — Cognitive Memory & Reflection Engine for Autonomous Agents](https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9937) — Live: https://rapid-geode-upm1g2t.vercel.app | Repo: https://github.com/amerelfalwo/agentic_memory
 
 ## Trainings & Internships (6)
 
