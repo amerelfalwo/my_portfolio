@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Footer from './components/Footer';
 import GlobalBackground from './components/GlobalBackground';
+import PageLoader from './components/PageLoader';
 
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -45,6 +46,7 @@ const SectionLoader = () => (
 function Portfolio() {
   return (
     <div className="relative min-h-screen overflow-x-clip">
+      <PageLoader />
       <GlobalBackground />
       <Navbar />
       <main className="relative z-10">
