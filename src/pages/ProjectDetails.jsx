@@ -9,6 +9,8 @@ import Footer from '../components/Footer';
 const getProjectFallback = (project) => {
   const p = ((project?.id || '') + ' ' + (project?.title || '') + ' ' + (project?.category || '')).toLowerCase();
 
+  if (p.includes('khotoot') || p.includes('hibr') || p.includes('خطوط')) return '/images/projects/khotoot.jpg';
+  if (p.includes('cardioseg') || p.includes('cardiac')) return '/images/projects/cardioseg-ai.png';
   if (p.includes('mnemos') || p.includes('agentic_memory') || p.includes('cognitive memory')) return '/images/projects/mnemos.webp';
   if (p.includes('sql-llm') || p.includes('text-to-sql') || p.includes('lora')) return '/images/projects/sql-llm.webp';
   if (p.includes('graph') || p.includes('graphrag') || p.includes('knowledge graph')) return '/images/projects/graphrag.webp';
