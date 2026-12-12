@@ -51,32 +51,32 @@ function Portfolio() {
       <Navbar />
       <main className="relative z-10">
         <Hero />
-        <LazySection minHeight="500px">
+        <LazySection sectionId="about" minHeight="500px">
           <Suspense fallback={<SectionLoader />}>
             <About />
           </Suspense>
         </LazySection>
-        <LazySection minHeight="500px">
+        <LazySection sectionId="trainings" minHeight="500px">
           <Suspense fallback={<SectionLoader />}>
             <Trainings />
           </Suspense>
         </LazySection>
-        <LazySection minHeight="600px">
+        <LazySection sectionId="skills" minHeight="600px">
           <Suspense fallback={<SectionLoader />}>
             <Skills />
           </Suspense>
         </LazySection>
-        <LazySection minHeight="600px">
+        <LazySection sectionId="projects" minHeight="600px">
           <Suspense fallback={<SectionLoader />}>
             <Projects />
           </Suspense>
         </LazySection>
-        <LazySection minHeight="500px">
+        <LazySection sectionId="education" minHeight="500px">
           <Suspense fallback={<SectionLoader />}>
             <Education />
           </Suspense>
         </LazySection>
-        <LazySection minHeight="500px">
+        <LazySection sectionId="contact" minHeight="500px">
           <Suspense fallback={<SectionLoader />}>
             <Contact />
           </Suspense>

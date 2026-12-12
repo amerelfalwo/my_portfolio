@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 import { useSettings } from '../hooks/useData';
@@ -17,6 +18,54 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { settings } = useSettings();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const scrollToSection = useCallback((sectionId) => {
+    // Immediately mount all LazySections so target section & above-target heights exist
+    window.dispatchEvent(new Event('mount-all-sections'));
+
+    if (!sectionId) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const alignScroll = (attempt = 0) => {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        const headerOffset = 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: attempt === 0 ? 'smooth' : 'auto' });
+      }
+      // Re-align once lazy Suspense chunks above the target finish rendering
+      if (attempt < 4) {
+        window.setTimeout(() => alignScroll(attempt + 1), attempt === 0 ? 180 : 250);
+      }
+    };
+
+    requestAnimationFrame(() => alignScroll(0));
+  }, []);
+
+  const handleNavClick = useCallback(
+    (e, href) => {
+      setIsOpen(false);
+      const hashIndex = href.indexOf('#');
+      if (hashIndex === -1) return;
+
+      const sectionId = href.slice(hashIndex + 1);
+      if (location.pathname === '/') {
+        e.preventDefault();
+        const nextUrl = sectionId ? `/#${sectionId}` : '/';
+        window.history.pushState(null, '', nextUrl);
+        scrollToSection(sectionId);
+      } else {
+        e.preventDefault();
+        navigate(sectionId ? `/#${sectionId}` : '/');
+        window.setTimeout(() => scrollToSection(sectionId), 120);
+      }
+    },
+    [location.pathname, navigate, scrollToSection]
+  );
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -51,6 +100,7 @@ const Navbar = () => {
         {/* Brand / Logo Mark */}
         <a
           href="/#"
+          onClick={(e) => handleNavClick(e, '/#')}
           className="flex items-center group"
           aria-label={brandName ? `${brandName} Home` : 'Home'}
         >
@@ -68,6 +118,7 @@ const Navbar = () => {
             <a
               key={link.name}
               href={link.href}
+              onClick={(e) => handleNavClick(e, link.href)}
               className="text-xs sm:text-sm font-normal text-muted hover:text-foreground transition-colors duration-200"
             >
               {link.name}
@@ -79,6 +130,7 @@ const Navbar = () => {
         <div className="hidden md:flex items-center">
           <a
             href="/#contact"
+            onClick={(e) => handleNavClick(e, '/#contact')}
             className="text-xs sm:text-sm font-normal text-foreground underline underline-offset-4 hover:text-muted transition-colors duration-200 inline-flex items-center gap-1"
           >
             <span>Contact</span>
@@ -137,7 +189,7 @@ const Navbar = () => {
                     key={link.name}
                     href={link.href}
                     className="text-base font-normal text-muted hover:text-foreground py-3 border-b border-border/40 transition-colors"
-                    onClick={() => setIsOpen(false)}
+                    onClick={(e) => handleNavClick(e, link.href)}
                   >
                     {link.name}
                   </a>
