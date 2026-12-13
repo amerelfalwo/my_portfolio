@@ -53,7 +53,7 @@
 2. **Khotoot (خطوط) — Native Linux Handwriting & Offline OCR Desktop App** (`https://amir-elrifai.vercel.app/projects/6b1dc825e3c02122686192db`)
    - Category: Offline OCR & Clean Architecture | Stack: Rust, Tauri v2, ONNX Runtime, PaddleOCR, TrOCR, React, TypeScript, Web Workers, Linux
    - Summary: Native Linux-only handwriting canvas and offline bilingual (Arabic & English) OCR app packaged as a 67.15 MiB .deb, featuring a custom raw RGBA8 binary IPC protocol (0.019 ms/call), Web Worker geometry offloading (16.5 ms p50 ink latency at 60 Hz), local ONNX inference with a 3-minute idle RAM reaper, and strict Clean Architecture boundaries.
-   - Repo: https://github.com/amerelfalwo/Hibr
+   - Repo: https://github.com/amerelfalwo/Khotoot
 
 3. **CardioSeg AI — Cardiac CT Segmentation Platform** (`https://amir-elrifai.vercel.app/projects/6b1d9467e3c0212268615f31`)
    - Category: Medical AI & Computer Vision | Stack: Python, TensorFlow, ONNX Runtime, FastAPI, React, OpenCV, U-Net

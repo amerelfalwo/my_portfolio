@@ -19,7 +19,7 @@
 ## Live Projects (11 Verified Engineering Projects)
 
 1. [ThyraX — Thyroid Cancer Clinical Decision Support System](https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9936) — Live: https://thyrax.site | Repo: https://github.com/amerelfalwo/ThyraXCDSS
-2. [Khotoot (خطوط) — Native Linux Handwriting & Offline OCR Desktop App](https://amir-elrifai.vercel.app/projects/6b1dc825e3c02122686192db) — Rust + Tauri v2 + ONNX Runtime (67.15 MiB .deb, 0.019 ms binary IPC, 16.5 ms p50 ink latency) | Repo: https://github.com/amerelfalwo/Hibr
+2. [Khotoot (خطوط) — Native Linux Handwriting & Offline OCR Desktop App](https://amir-elrifai.vercel.app/projects/6b1dc825e3c02122686192db) — Rust + Tauri v2 + ONNX Runtime (67.15 MiB .deb, 0.019 ms binary IPC, 16.5 ms p50 ink latency) | Repo: https://github.com/amerelfalwo/Khotoot
 3. [CardioSeg AI — Cardiac CT Segmentation Platform](https://amir-elrifai.vercel.app/projects/6b1d9467e3c0212268615f31) — U-Net ONNX FP32 (0.9253 Mean Dice, 0.8653 Mean IoU) | Repo: https://github.com/amerelfalwo/heart
 4. [ShelfGap AI — Retail Empty Shelf & Out-of-Stock Detection](https://amir-elrifai.vercel.app/projects/6b14236fb709350c005bb821) — YOLO26s (0.677 F1@0.5, 0.739 F1@0.3) | Repo: https://github.com/amerelfalwo/shelf_gab
 5. [E-Commerce Customer Support RAG System & pgvector](https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9945) — Live: https://rag-postgresql.vercel.app/ | Repo: https://github.com/amerelfalwo/RAG_PostgreSQL
