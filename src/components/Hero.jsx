@@ -38,7 +38,7 @@ const Hero = memo(() => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-stretch flex-1 h-full">
           
           {/* Left Column (6 cols): 4-row layout (auto / 1fr / auto / auto) */}
-          <div className="lg:col-span-6 flex flex-col justify-between h-full pt-4 sm:pt-6 lg:pt-8 pb-4 lg:pb-8 text-start relative z-10">
+          <div className="lg:col-span-6 flex flex-col justify-between h-full pt-4 sm:pt-6 lg:pt-8 pb-4 lg:pb-8 text-start relative z-20">
             
             {/* Row 1: Stats */}
             <div className="flex items-start gap-10 sm:gap-14 lg:gap-16 pt-1">
@@ -140,15 +140,15 @@ const Hero = memo(() => {
 
           </div>
 
-          {/* Right Column (6 cols, 50% width): Studio Portrait, flush to bottom border */}
-          <div className="lg:col-span-6 relative flex items-end justify-center self-end w-full h-full overflow-visible">
+          {/* Right Column (6 cols, 50% width): Full-height Studio Portrait, flush to bottom border */}
+          <div className="lg:col-span-6 relative flex items-end justify-center self-end w-full h-full min-h-0 overflow-visible">
             {heroImage && (
               <img
                 src={heroImage}
                 alt={name}
                 width="646"
                 height="680"
-                className="w-full lg:w-auto h-auto max-h-[55vh] sm:max-h-[65vh] lg:max-h-[86%] lg:h-[86%] object-contain object-bottom select-none pointer-events-none lg:scale-110 xl:scale-115 2xl:scale-120 origin-bottom"
+                className="w-full sm:w-[82%] lg:w-auto lg:max-w-none h-auto max-h-[60vh] sm:max-h-[70vh] lg:max-h-none lg:h-[98%] xl:h-[102%] 2xl:h-[104%] lg:absolute lg:bottom-0 lg:start-[-2%] xl:start-[-4%] 2xl:start-[-2%] object-contain object-bottom select-none pointer-events-none origin-bottom"
                 fetchPriority="high"
                 decoding="async"
               />

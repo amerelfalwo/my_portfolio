@@ -1,114 +1,110 @@
-# Amir Elrefai (أمير الرفاعي) — Complete AI Engineering Portfolio & Knowledge Reference
+# Amir Elrefai Mostafa Elfalw (أمير الرفاعي) — Complete AI Engineering Portfolio & Knowledge Reference
 
 > Canonical URL: https://amir-elrifai.vercel.app/
 > Summary Index: https://amir-elrifai.vercel.app/llms.txt
-> Last Updated: 2026-12-13
+> Last Updated: 2026-12-20
 
 ## 1. Identity & Profile
 
-- **Name**: Amir Elrefai (Arabic: أمير الرفاعي)
-- **Role**: AI Engineer — Deep Learning, Computer Vision, Generative AI & Clean Architecture Systems
-- **Education**: B.Sc. in Computer and Information Sciences (Information Technology Major), Mansoura University (2022–2026), Grade: Very Good.
+- **Name**: Amir Elrefai Mostafa Elfalw (Arabic: أمير الرفاعي)
+- **Role**: Junior AI Engineer — Machine Learning, Deep Learning, Computer Vision, NLP, RAG & Clean Architecture Systems
+- **Summary**: Junior AI Engineer with a B.Sc. in Computer and Information Sciences (2026). Builds machine learning, deep learning, computer vision, NLP, RAG, and multi-agent systems with measured results, served through FastAPI backends with Docker and Clean Architecture. Strongest work: ThyraX, a clinical decision support system for thyroid cancer.
+- **Education**: B.Sc. in Computer and Information Sciences (IT), Mansoura University (2022–2026), Grade: Very Good.
 - **Verified Links**:
   - Portfolio: https://amir-elrifai.vercel.app/
   - GitHub: https://github.com/amerelfalwo
   - LinkedIn: https://www.linkedin.com/in/amir-elrefai-b3a3212b8/
-  - Email: amir.elrefai.dev@gmail.com
+  - Email: amirelrefai79@gmail.com
 
 ---
 
-## 2. Trainings & Internships (6 Active & Completed Programs)
+## 2. Training & Internships (3 Completed Programs)
 
-1. **Natural Language Processing (NLP) Internship** — Elevvo (Elevvo Pathways) [Active, 2026 — Present]
-   - Applied NLP engineering tasks: text preprocessing, transformer-based pipelines, sequence modeling, and real-world NLP deliverables.
-2. **Machine Learning Engineer Intern (AI Fluent Track)** — FlyRank AI [Active, June 2026 — Present]
-   - Engineering intelligent organic growth pipelines and Generative Engine Optimization (GEO) workflows using Generative AI, Python, and FastAPI.
-3. **LLMOps (Large Language Model Operations)** — DeepLearning.AI & Google Cloud
-   - Supervised fine-tuning (SFT), LLM deployment, CI/CD pipeline automation, and monitoring on GCP.
-4. **Develop Natural Language Solutions in Azure** — Microsoft Azure / Microsoft Learn
-   - Designing and deploying conversational AI, text analytics, and LLM services on Azure AI.
-5. **AI Workflow Automation with n8n** — Google Developer Groups (GDG)
-   - Event-driven agentic workflows connecting LLMs and custom APIs with n8n.
-6. **Data Science** — Digital Egypt Youth Program (DEPI)
-   - Intensive 6-month track covering Deep Learning, Computer Vision, MLOps, and cloud deployment.
+1. **Natural Language Processing Internship** — Elevvo [Completed, 2026]
+   - Completed hands-on NLP tasks on transformer-based question answering, summarization, hallucination detection, cross-document coreference, and translation evaluation, plus RAG, PEFT fine-tuning, and Text-to-SQL agents.
+2. **Microsoft Machine Learning Engineer Track** — Digital Egypt Pioneers Initiative (DEPI) [Completed, 2025–2026]
+   - Six-month track covering Python, statistics, machine learning, deep learning, computer vision, NLP, and MLOps basics on Azure.
+3. **AI Fluency Training** — FlyRank AI [Completed, Jul 2026 – Oct 2026]
+   - Practical training on using AI tools effectively in day-to-day work, alongside Anthropic's free AI fluency courses.
 
 ---
 
-## 3. Technical Skills (4 Domains)
+## 3. Technical Skills
 
-- **AI, Deep Learning & Computer Vision**: PyTorch, TensorFlow, Keras, OpenCV, YOLO (YOLO26s), ONNX Runtime, MediaPipe, Scikit-learn, Pandas.
-- **Generative AI & Agentic Workflows**: LangChain, LangGraph, LlamaIndex, CrewAI, ChromaDB, Weaviate, Hugging Face, LoRA/PEFT, Vector & Vectorless RAG.
-- **Backend & Systems Engineering**: Python, FastAPI, Rust, Tauri v2, Clean Architecture, PostgreSQL (pgvector), MongoDB, C++, Docker, Linux, Git, uv.
-- **Web & Frontend Development**: React, Next.js, JavaScript / TypeScript, Tailwind CSS.
+- **Languages**: Python, SQL, TypeScript
+- **AI & Vision**: Machine Learning, Deep Learning, Computer Vision, PyTorch, TensorFlow, OpenCV, YOLO, ONNX Runtime, Scikit-learn
+- **GenAI & NLP**: NLP, Hugging Face Transformers, LangChain, LangGraph, Vector and Vectorless RAG, LoRA/PEFT, Weaviate
+- **Backend & DevOps**: FastAPI, Clean Architecture, PostgreSQL, Redis, Docker, Linux, Git
+- **Frontend**: React, Next.js, Tailwind CSS
 
 ---
 
-## 4. All 11 Live Portfolio Projects
+## 4. Featured & Live Portfolio Projects
 
 1. **ThyraX — Thyroid Cancer Clinical Decision Support System** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9936`)
-   - Category: Medical AI & Computer Vision | Stack: PyTorch, FastAPI, ONNX Runtime, Docker, RabbitMQ, Celery, Redis
-   - Summary: Multi-modal diagnostic pipeline across 11,545 thyroid ultrasound scans (ThyroidXL), benchmarking Attention U-Net (0.83 Dice), EfficientNet-B4 (95% accuracy), and FNAC CNN (~96% val accuracy, AUC ~0.99), cutting repeat latency from ~34s to ~6s.
+   - Category: Medical AI & Computer Vision | Stack: PyTorch, FastAPI, ONNX Runtime, Docker, Redis
+   - Summary: Multimodal pipeline over 11,545 ultrasound scans: Attention U-Net segmentation (0.83 Dice), EfficientNet-B4 classification (95% accuracy), and a cytology CNN (AUC ~0.99). Cut repeat-request latency from ~34 s to ~6 s.
    - Live: https://thyrax.site | Repo: https://github.com/amerelfalwo/ThyraXCDSS
 
-2. **Khotoot (خطوط) — Native Linux Handwriting & Offline OCR Desktop App** (`https://amir-elrifai.vercel.app/projects/6b1dc825e3c02122686192db`)
-   - Category: Offline OCR & Clean Architecture | Stack: Rust, Tauri v2, ONNX Runtime, PaddleOCR, TrOCR, React, TypeScript, Web Workers, Linux
-   - Summary: Native Linux-only handwriting canvas and offline bilingual (Arabic & English) OCR app packaged as a 67.15 MiB .deb, featuring a custom raw RGBA8 binary IPC protocol (0.019 ms/call), Web Worker geometry offloading (16.5 ms p50 ink latency at 60 Hz), local ONNX inference with a 3-minute idle RAM reaper, and strict Clean Architecture boundaries.
-   - Repo: https://github.com/amerelfalwo/Khotoot
+2. **Atlas — Vectorless RAG Platform** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993a`)
+   - Category: Generative AI & LLMs | Stack: FastAPI, React, PostgreSQL, Groq, Docker
+   - Summary: Tree-based RAG with no embeddings or chunking; 87.7% correctness, 90.7% faithfulness, 1.8 s average latency.
+   - Live: https://vectorless-front.vercel.app | Repo: https://github.com/amerelfalwo/pageindex_RAG
 
-3. **CardioSeg AI — Cardiac CT Segmentation Platform** (`https://amir-elrifai.vercel.app/projects/6b1d9467e3c0212268615f31`)
-   - Category: Medical AI & Computer Vision | Stack: Python, TensorFlow, ONNX Runtime, FastAPI, React, OpenCV, U-Net
-   - Summary: End-to-end cardiac CT segmentation platform achieving 0.9253 Mean Dice and 0.8653 Mean IoU across 181 unseen patient validation slices with FP32 ONNX inference and interactive DICOM viewer.
+3. **CardioSeg AI — Cardiac CT Segmentation** (`https://amir-elrifai.vercel.app/projects/6b1d9467e3c0212268615f31`)
+   - Category: Medical AI & Computer Vision | Stack: TensorFlow, ONNX Runtime, FastAPI, React
+   - Summary: U-Net platform with a DICOM viewer; 0.9253 mean Dice and 0.8653 mean IoU on 181 unseen slices.
    - Repo: https://github.com/amerelfalwo/heart
 
-4. **ShelfGap AI — Retail Empty Shelf & Out-of-Stock Detection** (`https://amir-elrifai.vercel.app/projects/6b14236fb709350c005bb821`)
-   - Category: Computer Vision & Object Detection | Stack: Python, PyTorch, YOLO26s, Ultralytics, FastAPI, Roboflow
-   - Summary: Fine-tuned YOLO26s detector at 960px resolution achieving 0.677 F1@0.5 and 0.739 F1@0.3 (+2.2x over zero-shot WeVisOne-VL baselines) with an interactive Arabic RTL FastAPI demo.
+4. **SQL-LLM — Text-to-SQL Fine-Tuning** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9938`)
+   - Category: LLM Fine-Tuning & Evaluation | Stack: Qwen2.5-Coder-3B, LoRA/PEFT, FastAPI
+   - Summary: Raised execution accuracy from 57.0% to 69.5% and valid SQL from 89.5% to 97.5%.
+   - Model: https://huggingface.co/amer003100/qwen2.5-coder-3b-text-to-sql-lora | Repo: https://github.com/amerelfalwo/SQL-LLM
+
+5. **Mnemos — Agent Memory Engine** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9937`)
+   - Category: Autonomous Agents & Cognitive AI | Stack: LangGraph, Weaviate, FastAPI, Next.js
+   - Summary: CoALA four-layer memory with prompt-injection guardrails and a live memory graph.
+   - Live: https://rapid-geode-upm1g2t.vercel.app | Repo: https://github.com/amerelfalwo/agentic_memory
+
+6. **ShelfGap AI — Out-of-Stock Detection** (`https://amir-elrifai.vercel.app/projects/6b14236fb709350c005bb821`)
+   - Category: Computer Vision & Object Detection | Stack: PyTorch, YOLO26s, FastAPI
+   - Summary: Fine-tuned detector with 0.677 F1@0.5, about 2.2x better than zero-shot WeVisOne-VL baselines; Arabic RTL demo.
    - Repo: https://github.com/amerelfalwo/shelf_gab
 
-5. **E-Commerce Customer Support RAG System & pgvector** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9945`)
+7. **Khotoot (خطوط) — Native Linux Handwriting & Offline OCR Desktop App** (`https://amir-elrifai.vercel.app/projects/6b1dc825e3c02122686192db`)
+   - Category: Offline OCR & Clean Architecture | Stack: Rust, Tauri v2, ONNX Runtime, PaddleOCR, TrOCR, React, TypeScript
+   - Summary: Native Linux handwriting canvas and offline bilingual (Arabic & English) OCR desktop application with zero cloud dependency.
+   - Repo: https://github.com/amerelfalwo/Khotoot
+
+8. **E-Commerce Customer Support RAG System & pgvector** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9945`)
    - Category: Generative AI & Databases | Stack: Python, PostgreSQL, pgvector, RAG, LangChain, FastAPI
    - Summary: Production RAG backend with PostgreSQL pgvector HNSW indexing and hybrid sparse-dense search.
    - Live: https://rag-postgresql.vercel.app/ | Repo: https://github.com/amerelfalwo/RAG_PostgreSQL
 
-6. **SQL-LLM — Text-to-SQL Laboratory & Benchmark Engine** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9938`)
-   - Category: LLM Fine-Tuning & Evaluation | Stack: Qwen2.5-Coder-3B, LoRA/PEFT, FastAPI, Next.js, sqlglot
-   - Summary: Fine-tuned LoRA adapter lifting execution accuracy from 57.0% to 69.5% and valid SQL from 89.5% to 97.5% (77.5% on 40-question Chinook benchmark).
-   - Weights: https://huggingface.co/amer003100/qwen2.5-coder-3b-text-to-sql-lora | Repo: https://github.com/amerelfalwo/SQL-LLM
-
-7. **Atlas — Enterprise Vectorless RAG & Document Intelligence Platform** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993a`)
-   - Category: Generative AI & LLMs | Stack: FastAPI, React, PostgreSQL, FastMCP, Groq, Docker
-   - Summary: Tree-based hierarchical Vectorless RAG achieving 87.7% answer correctness, 90.7% faithfulness, and 1.8s avg latency without embeddings or chunking.
-   - Live: https://vectorless-front.vercel.app | Repo: https://github.com/amerelfalwo/pageindex_RAG
-
-8. **Enterprise Resource Planning (ERP) Clean Architecture System** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993b`)
+9. **Enterprise Resource Planning (ERP) Clean Architecture System** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993b`)
    - Category: Software Architecture & FastAPI | Stack: Python, FastAPI, Clean Architecture, PostgreSQL, Docker, React
    - Summary: Multi-tenant ERP backend with tenant isolation, FIFO inventory costing, and JWT RBAC.
    - Live: https://erd-front.vercel.app | Repo: https://github.com/amerelfalwo/ERB_System
 
-9. **AI Procurement & Market Research Agent (X_Rank)** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993d`)
-   - Category: Autonomous Multi-Agent AI | Stack: CrewAI, Google Gemini, Python, Tavily API, ScrapegraphAI, Groq
-   - Summary: 4-agent CrewAI pipeline compiling multi-vendor procurement reports in under 3 minutes with strict Pydantic schemas.
-   - Repo: https://github.com/amerelfalwo/search_agent_crew
+10. **AI Procurement & Market Research Agent (X_Rank)** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993d`)
+    - Category: Autonomous Multi-Agent AI | Stack: CrewAI, Google Gemini, Python, Tavily API, ScrapegraphAI, Groq
+    - Summary: 4-agent CrewAI pipeline compiling multi-vendor procurement reports in under 3 minutes with strict Pydantic schemas.
+    - Repo: https://github.com/amerelfalwo/search_agent_crew
 
-10. **Cybersecurity AI Adversarial Phishing Simulator** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9940`)
-   - Category: AI Security & Simulation | Stack: Python, Conversational AI, FastAPI, LLMs, Cybersecurity
-   - Summary: Bilingual (Arabic & English) LLM simulator training enterprise teams against social engineering and spear-phishing.
-   - Live: https://amirelrefai-securitychatbot.hf.space | Repo: https://github.com/amerelfalwo/simulation_bot
-
-11. **Mnemos — Cognitive Memory & Reflection Engine for Autonomous Agents** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9937`)
-   - Category: Autonomous Agents & Cognitive AI | Stack: LangGraph, Weaviate Cloud, FastAPI, Next.js, TypeScript, Docker
-   - Summary: CoALA-based 4-layer agent memory (Working, Episodic, Semantic, Procedural) with prompt-injection guardrails and live memory-topology graph.
-   - Live: https://rapid-geode-upm1g2t.vercel.app | Repo: https://github.com/amerelfalwo/agentic_memory
+11. **Cybersecurity AI Adversarial Phishing Simulator** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9940`)
+    - Category: AI Security & Simulation | Stack: Python, Conversational AI, FastAPI, LLMs, Cybersecurity
+    - Summary: Bilingual (Arabic & English) LLM simulator training enterprise teams against social engineering and spear-phishing.
+    - Live: https://amirelrefai-securitychatbot.hf.space | Repo: https://github.com/amerelfalwo/simulation_bot
 
 ---
 
-## 5. Verified Certificates (8)
+## 5. Verified Certificates
 
-1. AI & Data Science - Machine Learning Engineer — DEPI & Microsoft (Jul 2026)
-2. GEN AI — Microsoft (Jun 2026)
-3. Deep Learning — NVIDIA (May 2026)
-4. HCIA-AI — Huawei ICT (Apr 2026)
-5. AI Track — NTI / Huawei Egypt (Apr 2026)
-6. System Analysis — Microsoft (Dec 2025)
-7. IoT Applications — NTI Summer Training (Aug 2025)
-8. CCNA Routing & Switching — NTI (Jun 2025)
+1. Machine Learning Engineer — DEPI & Microsoft (2026)
+2. Generative AI — Microsoft (2026)
+3. Deep Learning — NVIDIA (2026)
+4. HCIA-AI — Huawei ICT (2026)
+5. AI Track — NTI / Huawei Egypt (2026)
+6. System Analysis — Microsoft (2025)
+7. IoT Applications — NTI Summer Training (2025)
+8. CCNA Routing & Switching — NTI (2025)
