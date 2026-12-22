@@ -44,57 +44,57 @@
 1. **ThyraX — Thyroid Cancer Clinical Decision Support System** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9936`)
    - Category: Medical AI & Computer Vision | Stack: PyTorch, FastAPI, ONNX Runtime, Docker, Redis
    - Summary: Multimodal pipeline over 11,545 ultrasound scans: Attention U-Net segmentation (0.83 Dice), EfficientNet-B4 classification (95% accuracy), and a cytology CNN (AUC ~0.99). Cut repeat-request latency from ~34 s to ~6 s.
-   - Live: https://thyrax.site | Repo: https://github.com/amerelfalwo/ThyraXCDSS
+   - Live: https://thyrax.site | Repo: https://github.com/amerelfalwo/ThyraXCDSS | Image: https://res.cloudinary.com/iqldv0aa/image/upload/v1796243288/pwcq68fdbqlsp6mngqtk.png
 
 2. **Atlas — Vectorless RAG Platform** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993a`)
    - Category: Generative AI & LLMs | Stack: FastAPI, React, PostgreSQL, Groq, Docker
    - Summary: Tree-based RAG with no embeddings or chunking; 87.7% correctness, 90.7% faithfulness, 1.8 s average latency.
-   - Live: https://vectorless-front.vercel.app | Repo: https://github.com/amerelfalwo/pageindex_RAG
+   - Live: https://vectorless-front.vercel.app | Repo: https://github.com/amerelfalwo/pageindex_RAG | Image: https://res.cloudinary.com/iqldv0aa/image/upload/v1796241886/dsyxrorsnjwaasjkgvem.png
 
 3. **CardioSeg AI — Cardiac CT Segmentation** (`https://amir-elrifai.vercel.app/projects/6b1d9467e3c0212268615f31`)
    - Category: Medical AI & Computer Vision | Stack: TensorFlow, ONNX Runtime, FastAPI, React
    - Summary: U-Net platform with a DICOM viewer; 0.9253 mean Dice and 0.8653 mean IoU on 181 unseen slices.
-   - Repo: https://github.com/amerelfalwo/heart
+   - Repo: https://github.com/amerelfalwo/heart | Image: https://amir-elrifai.vercel.app/images/projects/cardioseg-ai.webp
 
 4. **SQL-LLM — Text-to-SQL Fine-Tuning** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9938`)
    - Category: LLM Fine-Tuning & Evaluation | Stack: Qwen2.5-Coder-3B, LoRA/PEFT, FastAPI
    - Summary: Raised execution accuracy from 57.0% to 69.5% and valid SQL from 89.5% to 97.5%.
-   - Model: https://huggingface.co/amer003100/qwen2.5-coder-3b-text-to-sql-lora | Repo: https://github.com/amerelfalwo/SQL-LLM
+   - Model: https://huggingface.co/amer003100/qwen2.5-coder-3b-text-to-sql-lora | Repo: https://github.com/amerelfalwo/SQL-LLM | Image: https://res.cloudinary.com/iqldv0aa/image/upload/v1796243024/jvji3azlwivnvprjbnku.png
 
 5. **Mnemos — Agent Memory Engine** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9937`)
    - Category: Autonomous Agents & Cognitive AI | Stack: LangGraph, Weaviate, FastAPI, Next.js
    - Summary: CoALA four-layer memory with prompt-injection guardrails and a live memory graph.
-   - Live: https://rapid-geode-upm1g2t.vercel.app | Repo: https://github.com/amerelfalwo/agentic_memory
+   - Live: https://rapid-geode-upm1g2t.vercel.app | Repo: https://github.com/amerelfalwo/agentic_memory | Image: https://res.cloudinary.com/iqldv0aa/image/upload/v1796241778/jyc4xxn7i74efefepcyi.png
 
 6. **ShelfGap AI — Out-of-Stock Detection** (`https://amir-elrifai.vercel.app/projects/6b14236fb709350c005bb821`)
    - Category: Computer Vision & Object Detection | Stack: PyTorch, YOLO26s, FastAPI
    - Summary: Fine-tuned detector with 0.677 F1@0.5, about 2.2x better than zero-shot WeVisOne-VL baselines; Arabic RTL demo.
-   - Repo: https://github.com/amerelfalwo/shelf_gab
+   - Repo: https://github.com/amerelfalwo/shelf_gab | Image: https://res.cloudinary.com/iqldv0aa/image/upload/v1796482442/uftiltrsqbsbaqujnwi6.png
 
 7. **Khotoot (خطوط) — Native Linux Handwriting & Offline OCR Desktop App** (`https://amir-elrifai.vercel.app/projects/6b1dc825e3c02122686192db`)
    - Category: Offline OCR & Clean Architecture | Stack: Rust, Tauri v2, ONNX Runtime, PaddleOCR, TrOCR, React, TypeScript
    - Summary: Native Linux handwriting canvas and offline bilingual (Arabic & English) OCR desktop application with zero cloud dependency.
-   - Repo: https://github.com/amerelfalwo/Khotoot
+   - Repo: https://github.com/amerelfalwo/Khotoot | Image: https://res.cloudinary.com/iqldv0aa/image/upload/v1797142162/lmzxbzzppyxo9qdrjmtv.png
 
 8. **E-Commerce Customer Support RAG System & pgvector** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9945`)
    - Category: Generative AI & Databases | Stack: Python, PostgreSQL, pgvector, RAG, LangChain, FastAPI
    - Summary: Production RAG backend with PostgreSQL pgvector HNSW indexing and hybrid sparse-dense search.
-   - Live: https://rag-postgresql.vercel.app/ | Repo: https://github.com/amerelfalwo/RAG_PostgreSQL
+   - Live: https://rag-postgresql.vercel.app/ | Repo: https://github.com/amerelfalwo/RAG_PostgreSQL | Image: https://res.cloudinary.com/iqldv0aa/image/upload/v1796477686/h5fvytwasovilxtv9p2f.png
 
 9. **Enterprise Resource Planning (ERP) Clean Architecture System** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993b`)
    - Category: Software Architecture & FastAPI | Stack: Python, FastAPI, Clean Architecture, PostgreSQL, Docker, React
    - Summary: Multi-tenant ERP backend with tenant isolation, FIFO inventory costing, and JWT RBAC.
-   - Live: https://erd-front.vercel.app | Repo: https://github.com/amerelfalwo/ERB_System
+   - Live: https://erd-front.vercel.app | Repo: https://github.com/amerelfalwo/ERB_System | Image: https://res.cloudinary.com/iqldv0aa/image/upload/v1796243127/razo1ho5rlav11jyuijg.png
 
 10. **AI Procurement & Market Research Agent (X_Rank)** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d993d`)
     - Category: Autonomous Multi-Agent AI | Stack: CrewAI, Google Gemini, Python, Tavily API, ScrapegraphAI, Groq
     - Summary: 4-agent CrewAI pipeline compiling multi-vendor procurement reports in under 3 minutes with strict Pydantic schemas.
-    - Repo: https://github.com/amerelfalwo/search_agent_crew
+    - Repo: https://github.com/amerelfalwo/search_agent_crew | Image: https://res.cloudinary.com/iqldv0aa/image/upload/v1796474387/orwcajircbztgqhld6z4.png
 
 11. **Cybersecurity AI Adversarial Phishing Simulator** (`https://amir-elrifai.vercel.app/projects/6ad9ac7eb1b2b6ec8a3d9940`)
     - Category: AI Security & Simulation | Stack: Python, Conversational AI, FastAPI, LLMs, Cybersecurity
     - Summary: Bilingual (Arabic & English) LLM simulator training enterprise teams against social engineering and spear-phishing.
-    - Live: https://amirelrefai-securitychatbot.hf.space | Repo: https://github.com/amerelfalwo/simulation_bot
+    - Live: https://amirelrefai-securitychatbot.hf.space | Repo: https://github.com/amerelfalwo/simulation_bot | Image: https://res.cloudinary.com/iqldv0aa/image/upload/v1796479601/wgagq8wk0qghlkd0yc8r.png
 
 ---
 

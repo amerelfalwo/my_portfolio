@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender-projects.js",
     "lint": "eslint .",
     "preview": "vite preview",
     "eval:chat": "node scripts/eval-chat.js"
