@@ -81,6 +81,7 @@ const Trainings = memo(() => {
                   <button
                     key={item.id || item._id || `${item.title}-${idx}`}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => setSelectedIdx(idx)}
                     className={`group w-full text-start px-4 py-3.5 rounded-lg border transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 ${
                       isSelected

@@ -17,6 +17,8 @@ const LOCAL_ICONS = {
   'chromadb': '/icons/chromadb.svg',
   'chromadb / qdrant': '/icons/chromadb.svg',
   'chroma': '/icons/chromadb.svg',
+  'weaviate': '/icons/weaviate.svg',
+  'weaviate cloud': '/icons/weaviate.svg',
   'llamaindex': '/icons/llamaindex.png',
   'llama-index': '/icons/llamaindex.png',
   'langchain': '/icons/langchain.svg',
@@ -129,7 +131,7 @@ export function getToolIconUrl(toolName) {
   return `https://cdn.simpleicons.org/${slug}/18181B`;
 }
 
-const LEGACY_EXTERNAL_ICON_RE = /cdn\.simpleicons\.org\/.*\/white$|raw\.githubusercontent\.com\/(?:devicons\/devicon|run-llama\/llama_index)|api\.iconify\.design\//i;
+const LEGACY_EXTERNAL_ICON_RE = /cdn\.simpleicons\.org\/|raw\.githubusercontent\.com\/(?:devicons\/devicon|run-llama\/llama_index)|api\.iconify\.design\//i;
 
 /**
  * Resolves the best visible icon URL for a skill on the light surface theme.

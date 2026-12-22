@@ -147,33 +147,37 @@ const Contact = memo(() => {
                     </div>
                   ) : (
                     <>
-                      <a
-                        href={`mailto:${emailValue}`}
-                        className="group flex items-center gap-4 p-4 rounded-lg bg-background border border-border hover:border-foreground transition-all"
-                      >
-                        <div className="w-11 h-11 rounded-lg bg-surface border border-border flex items-center justify-center text-foreground group-hover:bg-foreground group-hover:text-background transition-colors shrink-0">
-                          <Mail className="w-5 h-5" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs font-medium text-muted">Email</p>
-                          <p className="text-sm font-semibold text-foreground truncate">{emailValue}</p>
-                        </div>
-                      </a>
+                      {emailValue && (
+                        <a
+                          href={`mailto:${emailValue}`}
+                          className="group flex items-center gap-4 p-4 rounded-lg bg-background border border-border hover:border-foreground transition-all"
+                        >
+                          <div className="w-11 h-11 rounded-lg bg-surface border border-border flex items-center justify-center text-foreground group-hover:bg-foreground group-hover:text-background transition-colors shrink-0">
+                            <Mail className="w-5 h-5" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-medium text-muted">Email</p>
+                            <p className="text-sm font-semibold text-foreground truncate">{emailValue}</p>
+                          </div>
+                        </a>
+                      )}
 
-                      <a
-                        href={waUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex items-center gap-4 p-4 rounded-lg bg-background border border-border hover:border-foreground transition-all"
-                      >
-                        <div className="w-11 h-11 rounded-lg bg-surface border border-border flex items-center justify-center text-foreground group-hover:bg-foreground group-hover:text-background transition-colors shrink-0">
-                          <Phone className="w-5 h-5" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs font-medium text-muted">Phone / WhatsApp</p>
-                          <p className="text-sm font-semibold text-foreground truncate">{phoneRaw}</p>
-                        </div>
-                      </a>
+                      {waUrl && (
+                        <a
+                          href={waUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-center gap-4 p-4 rounded-lg bg-background border border-border hover:border-foreground transition-all"
+                        >
+                          <div className="w-11 h-11 rounded-lg bg-surface border border-border flex items-center justify-center text-foreground group-hover:bg-foreground group-hover:text-background transition-colors shrink-0">
+                            <Phone className="w-5 h-5" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-medium text-muted">Phone / WhatsApp</p>
+                            <p className="text-sm font-semibold text-foreground truncate">{phoneRaw}</p>
+                          </div>
+                        </a>
+                      )}
                     </>
                   )}
                 </div>
@@ -216,57 +220,61 @@ const Contact = memo(() => {
               <div className="space-y-5">
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-muted ms-1">
+                    <label htmlFor="contact-name" className="text-sm font-medium text-muted ms-1">
                       Full name
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       value={formData.name}
                       placeholder="e.g. Alex Morgan"
-                      className="w-full bg-background border border-border rounded-lg px-5 py-3.5 focus:border-foreground focus:outline-none transition-all text-sm font-medium text-foreground placeholder:text-muted/50"
+                      className="w-full bg-background border border-border rounded-lg px-5 py-3.5 focus:border-foreground focus-visible:ring-2 focus-visible:ring-foreground/25 transition-all text-sm font-medium text-foreground placeholder:text-muted/50"
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-muted ms-1">
+                    <label htmlFor="contact-email" className="text-sm font-medium text-muted ms-1">
                       Email
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       value={formData.email}
                       placeholder="e.g. alex@company.com"
-                      className="w-full bg-background border border-border rounded-lg px-5 py-3.5 focus:border-foreground focus:outline-none transition-all text-sm font-medium text-foreground placeholder:text-muted/50"
+                      className="w-full bg-background border border-border rounded-lg px-5 py-3.5 focus:border-foreground focus-visible:ring-2 focus-visible:ring-foreground/25 transition-all text-sm font-medium text-foreground placeholder:text-muted/50"
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-muted ms-1">
+                  <label htmlFor="contact-subject" className="text-sm font-medium text-muted ms-1">
                     Subject
                   </label>
                   <input
+                    id="contact-subject"
                     type="text"
                     required
                     value={formData.subject}
                     placeholder="e.g. AI System Architecture / Collaboration"
-                    className="w-full bg-background border border-border rounded-lg px-5 py-3.5 focus:border-foreground focus:outline-none transition-all text-sm font-medium text-foreground placeholder:text-muted/50"
+                    className="w-full bg-background border border-border rounded-lg px-5 py-3.5 focus:border-foreground focus-visible:ring-2 focus-visible:ring-foreground/25 transition-all text-sm font-medium text-foreground placeholder:text-muted/50"
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-muted ms-1">
+                  <label htmlFor="contact-message" className="text-sm font-medium text-muted ms-1">
                     Message
                   </label>
                   <textarea
+                    id="contact-message"
                     rows="4"
                     required
                     value={formData.message}
                     placeholder="Tell me about your project, timeline, and goals..."
-                    className="w-full bg-background border border-border rounded-lg px-5 py-3.5 focus:border-foreground focus:outline-none transition-all text-sm font-medium text-foreground placeholder:text-muted/50 resize-none"
+                    className="w-full bg-background border border-border rounded-lg px-5 py-3.5 focus:border-foreground focus-visible:ring-2 focus-visible:ring-foreground/25 transition-all text-sm font-medium text-foreground placeholder:text-muted/50 resize-none"
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   />
                 </div>
@@ -287,12 +295,12 @@ const Contact = memo(() => {
                 </button>
 
                 {status.success && (
-                  <p className="text-emerald-600 text-xs font-semibold uppercase tracking-wider text-center mt-3">
+                  <p role="status" className="text-emerald-600 text-xs font-semibold uppercase tracking-wider text-center mt-3">
                     Message successfully sent. I will get back to you shortly.
                   </p>
                 )}
                 {status.error && (
-                  <p className="text-red-500 text-xs font-semibold uppercase tracking-wider text-center mt-3">
+                  <p role="alert" className="text-red-500 text-xs font-semibold uppercase tracking-wider text-center mt-3">
                     {status.error}
                   </p>
                 )}

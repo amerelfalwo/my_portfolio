@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { useProjects } from '../../hooks/useData';
 import { useAdminCrud } from '../../hooks/useAdminCrud';
 import { 
@@ -50,56 +50,56 @@ const ManageProjects = () => {
     { label: '', value: '' },
   ]);
 
-  // Populate form when editing or resetting
-  useEffect(() => {
-    if (crud.editingItem) {
-      const p = crud.editingItem;
-      setTitle(p.title || '');
-      setCategory(p.category || 'genai');
-      setCategoryLabel(p.categoryLabel || '');
-      setBadge(p.badge || '');
-      setOrder(p.order ?? 0);
-      setSummary(p.summary || p.description || '');
-      setTagsInput(Array.isArray(p.tags) ? p.tags.join(', ') : '');
-      setRepoUrl(p.repoUrl || '');
-      setLiveUrl(p.liveUrl || '');
-      setImageUrl(p.imageUrl || p.image || '');
+  const handleOpenCreate = () => {
+    setTitle('');
+    setCategory('genai');
+    setCategoryLabel('');
+    setBadge('');
+    setOrder(projects.length);
+    setSummary('');
+    setTagsInput('');
+    setRepoUrl('');
+    setLiveUrl('');
+    setImageUrl('');
+    setProblem('');
+    setApproach('');
+    setResult('');
+    setMetrics([
+      { label: '', value: '' },
+      { label: '', value: '' },
+      { label: '', value: '' },
+    ]);
+    crud.openCreate();
+  };
 
-      const cs = p.caseStudy || {};
-      setProblem(cs.problem || '');
-      setApproach(cs.approach || '');
-      setResult(cs.result || '');
+  const handleOpenEdit = (p) => {
+    setTitle(p.title || '');
+    setCategory(p.category || 'genai');
+    setCategoryLabel(p.categoryLabel || '');
+    setBadge(p.badge || '');
+    setOrder(p.order ?? 0);
+    setSummary(p.summary || p.description || '');
+    setTagsInput(Array.isArray(p.tags) ? p.tags.join(', ') : '');
+    setRepoUrl(p.repoUrl || '');
+    setLiveUrl(p.liveUrl || '');
+    setImageUrl(p.imageUrl || p.image || '');
 
-      if (Array.isArray(p.metrics) && p.metrics.length > 0) {
-        setMetrics(p.metrics.map(m => ({ label: m.label || '', value: m.value || '' })));
-      } else {
-        setMetrics([
-          { label: '', value: '' },
-          { label: '', value: '' },
-          { label: '', value: '' },
-        ]);
-      }
+    const cs = p.caseStudy || {};
+    setProblem(cs.problem || '');
+    setApproach(cs.approach || '');
+    setResult(cs.result || '');
+
+    if (Array.isArray(p.metrics) && p.metrics.length > 0) {
+      setMetrics(p.metrics.map(m => ({ label: m.label || '', value: m.value || '' })));
     } else {
-      setTitle('');
-      setCategory('genai');
-      setCategoryLabel('');
-      setBadge('');
-      setOrder(projects.length);
-      setSummary('');
-      setTagsInput('');
-      setRepoUrl('');
-      setLiveUrl('');
-      setImageUrl('');
-      setProblem('');
-      setApproach('');
-      setResult('');
       setMetrics([
         { label: '', value: '' },
         { label: '', value: '' },
         { label: '', value: '' },
       ]);
     }
-  }, [crud.editingItem, projects.length]);
+    crud.openEdit(p);
+  };
 
   const handleMetricChange = (index, field, value) => {
     setMetrics(prev => {
@@ -174,7 +174,7 @@ const ManageProjects = () => {
           </p>
         </div>
 
-        <Button variant="primary" onClick={crud.openCreate}>
+        <Button variant="primary" onClick={handleOpenCreate}>
           <Plus size={16} />
           <span>New project</span>
         </Button>
@@ -207,7 +207,7 @@ const ManageProjects = () => {
           title="No projects found"
           description={search ? 'No projects match your search.' : 'Add your first project to display it on the public site.'}
           action={
-            <Button variant="secondary" onClick={crud.openCreate}>
+            <Button variant="secondary" onClick={handleOpenCreate}>
               <Plus size={15} /> Add project
             </Button>
           }
@@ -314,7 +314,7 @@ const ManageProjects = () => {
                     <Button
                       variant="secondary"
                       size="sm"
-                      onClick={() => crud.openEdit(project)}
+                      onClick={() => handleOpenEdit(project)}
                     >
                       <Edit2 size={13} />
                       <span>Edit</span>

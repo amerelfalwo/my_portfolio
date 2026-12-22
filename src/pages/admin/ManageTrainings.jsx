@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Plus, Edit2, Trash2, BookOpen, ExternalLink, CheckCircle2 } from 'lucide-react';
 import { useTrainings } from '../../hooks/useData';
 import { useAdminCrud } from '../../hooks/useAdminCrud';
@@ -44,31 +44,33 @@ export default function ManageTrainings() {
     isCompleted: true,
   });
 
-  useEffect(() => {
-    if (editingItem) {
-      setForm({
-        title: editingItem.title || '',
-        provider: editingItem.provider || '',
-        duration: editingItem.duration || '',
-        description: editingItem.description || '',
-        skillsListedText: Array.isArray(editingItem.skillsListed)
-          ? editingItem.skillsListed.join(', ')
-          : '',
-        certificateUrl: editingItem.certificateUrl || '',
-        isCompleted: editingItem.isCompleted !== undefined ? editingItem.isCompleted : true,
-      });
-    } else {
-      setForm({
-        title: '',
-        provider: '',
-        duration: '',
-        description: '',
-        skillsListedText: '',
-        certificateUrl: '',
-        isCompleted: true,
-      });
-    }
-  }, [editingItem, isModalOpen]);
+  const handleOpenCreate = () => {
+    setForm({
+      title: '',
+      provider: '',
+      duration: '',
+      description: '',
+      skillsListedText: '',
+      certificateUrl: '',
+      isCompleted: true,
+    });
+    openCreate();
+  };
+
+  const handleOpenEdit = (item) => {
+    setForm({
+      title: item.title || '',
+      provider: item.provider || '',
+      duration: item.duration || '',
+      description: item.description || '',
+      skillsListedText: Array.isArray(item.skillsListed)
+        ? item.skillsListed.join(', ')
+        : '',
+      certificateUrl: item.certificateUrl || '',
+      isCompleted: item.isCompleted !== undefined ? item.isCompleted : true,
+    });
+    openEdit(item);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -100,7 +102,7 @@ export default function ManageTrainings() {
           </p>
         </div>
 
-        <Button onClick={openCreate} className="self-start sm:self-auto">
+        <Button onClick={handleOpenCreate} className="self-start sm:self-auto">
           <Plus size={16} />
           <span>Add training</span>
         </Button>
@@ -117,7 +119,7 @@ export default function ManageTrainings() {
           title="No training records found"
           description="Trainings collection is currently empty."
           action={
-            <Button onClick={openCreate} variant="secondary">
+            <Button onClick={handleOpenCreate} variant="secondary">
               <Plus size={16} />
               <span>Add training</span>
             </Button>
@@ -181,7 +183,7 @@ export default function ManageTrainings() {
                   )}
                   <button
                     type="button"
-                    onClick={() => openEdit(trn)}
+                    onClick={() => handleOpenEdit(trn)}
                     className="p-1.5 text-muted hover:text-foreground rounded transition-colors"
                     title="Edit training"
                   >

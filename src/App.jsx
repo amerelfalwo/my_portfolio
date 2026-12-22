@@ -4,7 +4,6 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Footer from './components/Footer';
 import GlobalBackground from './components/GlobalBackground';
-import PageLoader from './components/PageLoader';
 
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -46,19 +45,18 @@ const SectionLoader = () => (
 function Portfolio() {
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      <PageLoader />
       <GlobalBackground />
       <Navbar />
-      <main className="relative z-10">
+      <main id="main-content" className="relative z-10">
         <Hero />
         <LazySection sectionId="about" minHeight="500px">
           <Suspense fallback={<SectionLoader />}>
             <About />
           </Suspense>
         </LazySection>
-        <LazySection sectionId="trainings" minHeight="500px">
+        <LazySection sectionId="projects" minHeight="600px">
           <Suspense fallback={<SectionLoader />}>
-            <Trainings />
+            <Projects />
           </Suspense>
         </LazySection>
         <LazySection sectionId="skills" minHeight="600px">
@@ -66,9 +64,9 @@ function Portfolio() {
             <Skills />
           </Suspense>
         </LazySection>
-        <LazySection sectionId="projects" minHeight="600px">
+        <LazySection sectionId="trainings" minHeight="500px">
           <Suspense fallback={<SectionLoader />}>
-            <Projects />
+            <Trainings />
           </Suspense>
         </LazySection>
         <LazySection sectionId="education" minHeight="500px">

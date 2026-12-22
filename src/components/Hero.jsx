@@ -19,7 +19,7 @@ const Hero = memo(() => {
   return (
     <section
       id="hero"
-      className="relative min-h-hero lg:h-hero mt-[var(--header-h)] border-b border-border w-full flex flex-col justify-between overflow-hidden bg-transparent select-none"
+      className="relative min-h-hero lg:h-hero mt-[var(--header-h)] border-b border-border w-full flex flex-col justify-between overflow-hidden bg-transparent"
     >
       {/* ── Left Vertical Margin Rail ── */}
       <div className="hidden lg:flex absolute start-0 top-0 bottom-0 w-16 xl:w-20 border-e border-border flex-col justify-between items-center py-8 pointer-events-none z-20">

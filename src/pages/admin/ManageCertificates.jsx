@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { Plus, Search, Edit2, Trash2, Award, ExternalLink, ShieldCheck } from 'lucide-react';
 import { useCertificates } from '../../hooks/useData';
 import { useAdminCrud } from '../../hooks/useAdminCrud';
@@ -51,30 +51,32 @@ export default function ManageCertificates() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [searchQuery, setSearchQuery] = useState('');
 
-  useEffect(() => {
-    if (editingItem) {
-      const formattedDate = editingItem.date
-        ? new Date(editingItem.date).toISOString().split('T')[0]
-        : '';
-      setForm({
-        title: editingItem.title || '',
-        issuer: editingItem.issuer || '',
-        issuerShort: editingItem.issuerShort || '',
-        date: formattedDate,
-        year: editingItem.year || '',
-        badge: editingItem.badge || 'Verified',
-        description: editingItem.description || '',
-        credentialUrl: editingItem.credentialUrl || editingItem.verificationUrl || '',
-        imageUrl: editingItem.imageUrl || editingItem.image || '',
-        isVerified: editingItem.isVerified !== undefined ? editingItem.isVerified : true,
-      });
-    } else {
-      setForm({
-        ...INITIAL_FORM,
-        date: new Date().toISOString().split('T')[0],
-      });
-    }
-  }, [editingItem, isModalOpen]);
+  const handleOpenCreate = () => {
+    setForm({
+      ...INITIAL_FORM,
+      date: new Date().toISOString().split('T')[0],
+    });
+    openCreate();
+  };
+
+  const handleOpenEdit = (item) => {
+    const formattedDate = item.date
+      ? new Date(item.date).toISOString().split('T')[0]
+      : '';
+    setForm({
+      title: item.title || '',
+      issuer: item.issuer || '',
+      issuerShort: item.issuerShort || '',
+      date: formattedDate,
+      year: item.year || '',
+      badge: item.badge || 'Verified',
+      description: item.description || '',
+      credentialUrl: item.credentialUrl || item.verificationUrl || '',
+      imageUrl: item.imageUrl || item.image || '',
+      isVerified: item.isVerified !== undefined ? item.isVerified : true,
+    });
+    openEdit(item);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -118,7 +120,7 @@ export default function ManageCertificates() {
             Manage credentials and verified technical achievements displayed on the public site.
           </p>
         </div>
-        <Button onClick={openCreate} className="self-start sm:self-auto">
+        <Button onClick={handleOpenCreate} className="self-start sm:self-auto">
           <Plus size={16} />
           <span>Add certificate</span>
         </Button>
@@ -157,7 +159,7 @@ export default function ManageCertificates() {
               : 'Add your first certificate to display on the public credentials section.'
           }
           action={
-            <Button onClick={openCreate} variant="secondary">
+            <Button onClick={handleOpenCreate} variant="secondary">
               <Plus size={16} />
               <span>Add certificate</span>
             </Button>
@@ -227,7 +229,7 @@ export default function ManageCertificates() {
                     )}
                     <button
                       type="button"
-                      onClick={() => openEdit(cert)}
+                      onClick={() => handleOpenEdit(cert)}
                       className="p-1.5 text-muted hover:text-foreground rounded transition-colors"
                       title="Edit certificate"
                       aria-label={`Edit ${cert.title}`}

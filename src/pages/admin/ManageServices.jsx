@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Plus, Edit2, Trash2, Cpu, Sparkles, Layers, Code, Zap } from 'lucide-react';
 import { useServices } from '../../hooks/useData';
 import { useAdminCrud } from '../../hooks/useAdminCrud';
@@ -46,25 +46,27 @@ export default function ManageServices() {
     order: 0,
   });
 
-  useEffect(() => {
-    if (editingItem) {
-      setForm({
-        title: editingItem.title || '',
-        description: editingItem.description || '',
-        iconName: editingItem.iconName || editingItem.icon || 'Brain',
-        featuresText: Array.isArray(editingItem.features) ? editingItem.features.join(', ') : '',
-        order: editingItem.order ?? 0,
-      });
-    } else {
-      setForm({
-        title: '',
-        description: '',
-        iconName: 'Brain',
-        featuresText: '',
-        order: Array.isArray(services) ? services.length : 0,
-      });
-    }
-  }, [editingItem, isModalOpen, services]);
+  const handleOpenCreate = () => {
+    setForm({
+      title: '',
+      description: '',
+      iconName: 'Brain',
+      featuresText: '',
+      order: Array.isArray(services) ? services.length : 0,
+    });
+    openCreate();
+  };
+
+  const handleOpenEdit = (item) => {
+    setForm({
+      title: item.title || '',
+      description: item.description || '',
+      iconName: item.iconName || item.icon || 'Brain',
+      featuresText: Array.isArray(item.features) ? item.features.join(', ') : '',
+      order: item.order ?? 0,
+    });
+    openEdit(item);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -95,7 +97,7 @@ export default function ManageServices() {
           </p>
         </div>
 
-        <Button onClick={openCreate} className="self-start sm:self-auto">
+        <Button onClick={handleOpenCreate} className="self-start sm:self-auto">
           <Plus size={16} />
           <span>Add service</span>
         </Button>
@@ -112,7 +114,7 @@ export default function ManageServices() {
           title="No services configured"
           description="Services collection is currently empty."
           action={
-            <Button onClick={openCreate} variant="secondary">
+            <Button onClick={handleOpenCreate} variant="secondary">
               <Plus size={16} />
               <span>Add service</span>
             </Button>
@@ -155,7 +157,7 @@ export default function ManageServices() {
               <div className="flex items-center justify-end gap-1 pt-3 mt-4 border-t border-border">
                 <button
                   type="button"
-                  onClick={() => openEdit(svc)}
+                  onClick={() => handleOpenEdit(svc)}
                   className="p-1.5 text-muted hover:text-foreground rounded transition-colors"
                   title="Edit service"
                 >

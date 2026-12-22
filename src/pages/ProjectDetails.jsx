@@ -2,46 +2,31 @@ import { useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { useProjects } from '../hooks/useData';
+import { getProjectFallbackImage, resolveProjectImage } from '../utils/projectImages';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-
-// Fallback image helper matching tech domain if no imageUrl provided
-const getProjectFallback = (project) => {
-  const p = ((project?.id || '') + ' ' + (project?.title || '') + ' ' + (project?.category || '')).toLowerCase();
-
-  if (p.includes('khotoot') || p.includes('hibr') || p.includes('خطوط')) return '/images/projects/khotoot.jpg';
-  if (p.includes('cardioseg') || p.includes('cardiac')) return '/images/projects/cardioseg-ai.png';
-  if (p.includes('mnemos') || p.includes('agentic_memory') || p.includes('cognitive memory')) return '/images/projects/mnemos.webp';
-  if (p.includes('sql-llm') || p.includes('text-to-sql') || p.includes('lora')) return '/images/projects/sql-llm.webp';
-  if (p.includes('graph') || p.includes('graphrag') || p.includes('knowledge graph')) return '/images/projects/graphrag.webp';
-  if (p.includes('langgraph') || p.includes('multiagent') || p.includes('multi-agent')) return '/images/projects/langgraph-agent.webp';
-  if (p.includes('crew') || p.includes('procurement') || p.includes('search_agent')) return '/images/projects/crew-procurement.webp';
-  if (p.includes('phishing') || p.includes('simulation') || p.includes('cybersecurity')) return '/images/projects/phishing-simulator.webp';
-  if (p.includes('sentiment') || p.includes('review') || p.includes('semantic_analysis')) return '/images/projects/sentiment-analyzer.webp';
-  if (p.includes('cv-inference') || p.includes('depi_back') || p.includes('yolo') || p.includes('vehicle') || p.includes('traffic')) return '/images/projects/cv-yolo.webp';
-  if (p.includes('thyrax') || p.includes('cancer')) return '/images/projects/thyrax.webp';
-  if (p.includes('mri') || p.includes('tumour')) return '/images/projects/brain-tumour.webp';
-  if (p.includes('segmentation') || p.includes('wsss')) return '/images/projects/wsss.webp';
-  if (p.includes('structural') || p.includes('sensor')) return '/images/projects/structural.webp';
-  if (p.includes('medical') || p.includes('report')) return '/images/projects/medical-report.webp';
-  if (p.includes('customer') || p.includes('analytics')) return '/images/projects/customer-segmentation.webp';
-  return '/images/projects/project-placeholder.webp';
-};
 
 const ProjectDetails = () => {
   const { id } = useParams();
   const { projects: apiProjects, isLoading } = useProjects();
+
+  const sortedProjects = useMemo(() => {
+    if (!Array.isArray(apiProjects)) return [];
+    return [...apiProjects].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+  }, [apiProjects]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
 
   // Find project dynamically from MongoDB API data
-  const project = useMemo(() => {
-    if (!id || !Array.isArray(apiProjects) || apiProjects.length === 0) return null;
+  const { project, prevProject, nextProject } = useMemo(() => {
+    if (!id || sortedProjects.length === 0) {
+      return { project: null, prevProject: null, nextProject: null };
+    }
 
     // 1. Direct match by id, _id, or title slug
-    let match = apiProjects.find(
+    let matchIndex = sortedProjects.findIndex(
       (p) =>
         p.id === id ||
         p._id === id ||
@@ -49,17 +34,44 @@ const ProjectDetails = () => {
     );
 
     // 2. Keyword/fuzzy title match
-    if (!match) {
-      match = apiProjects.find((p) => p.title?.toLowerCase().includes(id.toLowerCase()));
+    if (matchIndex === -1) {
+      matchIndex = sortedProjects.findIndex((p) => p.title?.toLowerCase().includes(id.toLowerCase()));
     }
 
-    if (!match) return null;
+    if (matchIndex === -1) {
+      return { project: null, prevProject: null, nextProject: null };
+    }
 
+    const match = sortedProjects[matchIndex];
     return {
-      ...match,
-      tags: match.tags || match.caseStudy?.stack || match.techStack || [],
+      project: {
+        ...match,
+        tags: match.tags || match.caseStudy?.stack || match.techStack || [],
+      },
+      prevProject: matchIndex > 0 ? sortedProjects[matchIndex - 1] : null,
+      nextProject: matchIndex < sortedProjects.length - 1 ? sortedProjects[matchIndex + 1] : null,
     };
-  }, [id, apiProjects]);
+  }, [id, sortedProjects]);
+
+  useEffect(() => {
+    if (!project) return;
+    const prevTitle = document.title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const prevDesc = metaDesc?.getAttribute('content') || '';
+
+    document.title = `${project.title} | Amir Elrefai — AI Engineer`;
+    const nextDesc = project.summary || project.description || '';
+    if (metaDesc && nextDesc) {
+      metaDesc.setAttribute('content', nextDesc);
+    }
+
+    return () => {
+      document.title = prevTitle;
+      if (metaDesc && prevDesc) {
+        metaDesc.setAttribute('content', prevDesc);
+      }
+    };
+  }, [project]);
 
   if (!project && isLoading) {
     return (
@@ -97,8 +109,7 @@ const ProjectDetails = () => {
     );
   }
 
-  const rawImg = (project.imageUrl || project.image || '').trim();
-  const imageSrc = rawImg || getProjectFallback(project);
+  const imageSrc = resolveProjectImage(project);
   const techStack = Array.isArray(project.tags) ? project.tags : [];
   const metrics = Array.isArray(project.metrics) ? project.metrics : [];
   const caseStudy = project.caseStudy || null;
@@ -107,7 +118,7 @@ const ProjectDetails = () => {
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-foreground/10">
       <Navbar />
 
-      <main className="flex-1 pt-24 sm:pt-28 pb-20">
+      <main id="main-content" className="flex-1 pt-24 sm:pt-28 pb-20">
         <div className="page-container">
 
           {/* Simple text link: ← Back to projects */}
@@ -175,11 +186,12 @@ const ProjectDetails = () => {
             <img
               src={imageSrc}
               alt={project.title}
+              decoding="async"
               className="w-full h-full object-cover object-top"
               onError={(e) => {
                 if (!e.currentTarget.dataset.fallbackTried) {
                   e.currentTarget.dataset.fallbackTried = 'true';
-                  e.currentTarget.src = getProjectFallback(project);
+                  e.currentTarget.src = getProjectFallbackImage(project);
                 }
               }}
             />
@@ -254,6 +266,40 @@ const ProjectDetails = () => {
             </div>
           )}
 
+          {/* Previous / Next Project Navigation */}
+          {(prevProject || nextProject) && (
+            <nav
+              aria-label="Project navigation"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-8 border-t border-border"
+            >
+              {prevProject ? (
+                <Link
+                  to={`/projects/${prevProject.id}`}
+                  className="group flex flex-col gap-1 p-4 rounded-lg border border-border bg-surface hover:border-foreground/30 transition-colors text-start"
+                >
+                  <span className="text-xs text-muted">← Previous project</span>
+                  <span className="text-sm font-medium text-foreground group-hover:text-muted transition-colors line-clamp-1">
+                    {prevProject.title}
+                  </span>
+                </Link>
+              ) : (
+                <div className="hidden sm:block" />
+              )}
+
+              {nextProject && (
+                <Link
+                  to={`/projects/${nextProject.id}`}
+                  className="group flex flex-col gap-1 p-4 rounded-lg border border-border bg-surface hover:border-foreground/30 transition-colors text-start sm:text-end"
+                >
+                  <span className="text-xs text-muted">Next project →</span>
+                  <span className="text-sm font-medium text-foreground group-hover:text-muted transition-colors line-clamp-1">
+                    {nextProject.title}
+                  </span>
+                </Link>
+              )}
+            </nav>
+          )}
+
           {/* Bottom CTA: flat block, bg-surface-muted rounded-lg, centered */}
           <div className="rounded-lg bg-surface-muted border border-border/60 p-8 sm:p-12 text-center mt-12 mb-6">
             <h3 className="text-2xl sm:text-3xl font-light text-foreground tracking-tight mb-3">
@@ -262,13 +308,13 @@ const ProjectDetails = () => {
             <p className="text-sm sm:text-base text-muted max-w-xl mx-auto mb-6">
               Let's discuss how deep learning pipelines, RAG systems, or robust software architectures can empower your product.
             </p>
-            <a
-              href="/#contact"
+            <Link
+              to="/#contact"
               className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-foreground text-surface text-sm font-medium hover:opacity-90 transition-opacity"
             >
               <span>Get in touch</span>
               <span className="inline-block rtl:-scale-x-100" aria-hidden="true">↗</span>
-            </a>
+            </Link>
           </div>
 
         </div>

@@ -2,25 +2,9 @@ import { useState, useMemo, memo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { useProjects } from '../hooks/useData';
+import { getProjectFallbackImage, resolveProjectImage } from '../utils/projectImages';
 
 const INITIAL_DISPLAY_COUNT = 7;
-
-const getProjectFallbackImage = (project) => {
-  const p = ((project?.id || '') + ' ' + (project?.title || '') + ' ' + (project?.category || '')).toLowerCase();
-
-  if (p.includes('khotoot') || p.includes('hibr') || p.includes('خطوط')) return '/images/projects/khotoot.jpg';
-  if (p.includes('cardioseg') || p.includes('cardiac')) return '/images/projects/cardioseg-ai.png';
-  if (p.includes('mnemos') || p.includes('agentic_memory') || p.includes('cognitive memory')) return '/images/projects/mnemos.webp';
-  if (p.includes('sql-llm') || p.includes('text-to-sql') || p.includes('lora')) return '/images/projects/sql-llm.webp';
-  if (p.includes('graph') || p.includes('graphrag') || p.includes('knowledge graph')) return '/images/projects/graphrag.webp';
-  if (p.includes('langgraph') || p.includes('multiagent') || p.includes('multi-agent')) return '/images/projects/langgraph-agent.webp';
-  if (p.includes('crew') || p.includes('procurement') || p.includes('search_agent')) return '/images/projects/crew-procurement.webp';
-  if (p.includes('phishing') || p.includes('simulation') || p.includes('cybersecurity')) return '/images/projects/phishing-simulator.webp';
-  if (p.includes('sentiment') || p.includes('review') || p.includes('semantic_analysis')) return '/images/projects/sentiment-analyzer.webp';
-  if (p.includes('cv-inference') || p.includes('depi_back') || p.includes('yolo') || p.includes('traffic')) return '/images/projects/cv-yolo.webp';
-  if (p.includes('thyrax') || p.includes('cancer')) return '/images/projects/thyrax.webp';
-  return '/images/projects/project-placeholder.webp';
-};
 
 const Projects = memo(() => {
   const { projects: liveProjects, isLoading } = useProjects();
@@ -81,6 +65,7 @@ const Projects = memo(() => {
               <button
                 key={cat.id}
                 type="button"
+                aria-pressed={activeCategory === cat.id}
                 onClick={() => handleCategoryChange(cat.id)}
                 className={`px-3.5 py-1 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                   activeCategory === cat.id
@@ -107,7 +92,7 @@ const Projects = memo(() => {
           <div className="space-y-8 sm:space-y-10">
             {/* Flagship Featured Card (Editorial 2-Column Horizontal Spotlight) */}
             {leadProject && (() => {
-              const imgSrc = leadProject.imageUrl || getProjectFallbackImage(leadProject);
+              const imgSrc = resolveProjectImage(leadProject);
               const tags = (leadProject.caseStudy?.stack || leadProject.techStack || leadProject.tags || []).slice(0, 4);
 
               return (
@@ -121,6 +106,7 @@ const Projects = memo(() => {
                       src={imgSrc}
                       alt={leadProject.title}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       onError={(e) => {
                         if (!e.currentTarget.dataset.fallbackTried) {
@@ -187,7 +173,7 @@ const Projects = memo(() => {
             {restProjects.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 {restProjects.map((project, idx) => {
-                  const imgSrc = project.imageUrl || getProjectFallbackImage(project);
+                  const imgSrc = resolveProjectImage(project);
                   const tags = (project.caseStudy?.stack || project.techStack || project.tags || []).slice(0, 2);
 
                   return (
@@ -202,6 +188,7 @@ const Projects = memo(() => {
                           src={imgSrc}
                           alt={project.title}
                           loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                           onError={(e) => {
                             if (!e.currentTarget.dataset.fallbackTried) {

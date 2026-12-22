@@ -1,12 +1,22 @@
-import { useState, useMemo, memo } from 'react';
+import { useState, useMemo, useEffect, memo } from 'react';
 import { X, ExternalLink, ShieldCheck } from 'lucide-react';
 import { useCertificates, useEducationDegree } from '../hooks/useData';
+import { normalizeImageUrl } from '../utils/projectImages';
 import CertificateBook from './CertificateBook';
 
 const Education = memo(() => {
   const { certificates: fetchedCerts, isLoading: certsLoading } = useCertificates();
   const { education } = useEducationDegree();
   const [selectedCert, setSelectedCert] = useState(null);
+
+  useEffect(() => {
+    if (!selectedCert) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedCert(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedCert]);
 
   const certifications = useMemo(() => {
     if (Array.isArray(fetchedCerts) && fetchedCerts.length > 0) {
@@ -109,6 +119,7 @@ const Education = memo(() => {
         <div
           role="dialog"
           aria-modal="true"
+          aria-labelledby="cert-modal-title"
           onClick={() => setSelectedCert(null)}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-foreground/40 backdrop-blur-sm"
         >
@@ -123,7 +134,7 @@ const Education = memo(() => {
                   <span>Verified Credential</span>
                   {selectedCert.year && <span>• {selectedCert.year}</span>}
                 </div>
-                <h3 className="text-lg sm:text-xl font-medium text-foreground tracking-tight leading-snug">
+                <h3 id="cert-modal-title" className="text-lg sm:text-xl font-medium text-foreground tracking-tight leading-snug">
                   {selectedCert.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-muted mt-1">
@@ -146,8 +157,9 @@ const Education = memo(() => {
             {(selectedCert.imageUrl || selectedCert.image) ? (
               <div className="mt-5 max-h-[60vh] overflow-auto rounded-lg border border-border bg-surface-muted flex items-center justify-center">
                 <img
-                  src={selectedCert.imageUrl || selectedCert.image}
+                  src={normalizeImageUrl(selectedCert.imageUrl || selectedCert.image)}
                   alt={selectedCert.title}
+                  decoding="async"
                   className="w-full h-auto max-h-[58vh] object-contain rounded-lg"
                 />
               </div>

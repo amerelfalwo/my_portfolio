@@ -8,9 +8,9 @@ const spring = { type: 'spring', stiffness: 260, damping: 25 };
 
 const NAV_LINKS = [
   { name: 'About', href: '/#about' },
-  { name: 'Trainings', href: '/#trainings' },
-  { name: 'Skills', href: '/#skills' },
   { name: 'Projects', href: '/#projects' },
+  { name: 'Skills', href: '/#skills' },
+  { name: 'Trainings', href: '/#trainings' },
   { name: 'Certificates', href: '/#education' },
 ];
 
@@ -73,6 +73,15 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
+
   const brandName = settings?.fullName || settings?.name || settings?.logoText || '';
   const siteTitle = settings?.siteTitle || (brandName ? `${brandName}${settings?.jobTitle ? ` | ${settings.jobTitle}` : ''}` : '');
   const siteLogoUrl = settings?.siteLogoUrl || '/icon-classic.svg';
@@ -96,6 +105,12 @@ const Navbar = () => {
           : 'bg-background border-b border-transparent'
       }`}
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-foreground focus:text-surface focus:text-xs focus:font-medium"
+      >
+        Skip to main content
+      </a>
       <div className="page-container h-16 sm:h-20 flex items-center justify-between">
         {/* Brand / Logo Mark */}
         <a
@@ -163,6 +178,9 @@ const Navbar = () => {
             />
 
             <m.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation menu"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -213,7 +231,7 @@ const Navbar = () => {
                 <a
                   href="/#contact"
                   className="w-full inline-flex items-center justify-center gap-1.5 bg-foreground text-surface rounded-full py-2.5 text-sm font-medium hover:opacity-90 transition-opacity"
-                  onClick={() => setIsOpen(false)}
+                  onClick={(e) => handleNavClick(e, '/#contact')}
                 >
                   <span>Contact</span>
                   <span className="inline-block rtl:-scale-x-100 ms-0.5 text-xs" aria-hidden="true">↗</span>

@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { Plus, Search, Edit2, Trash2, Sparkles, ExternalLink } from 'lucide-react';
 import { useSkills } from '../../hooks/useData';
 import { useAdminCrud } from '../../hooks/useAdminCrud';
@@ -95,20 +95,22 @@ export default function ManageSkills() {
   const [filterCategory, setFilterCategory] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
-  useEffect(() => {
-    if (editingItem) {
-      setForm({
-        name: editingItem.name || '',
-        category: editingItem.category || 'ai_ml',
-        icon: editingItem.icon || '',
-        level: editingItem.level || '',
-        context: editingItem.context || '',
-        importance: editingItem.importance ?? 1,
-      });
-    } else {
-      setForm(INITIAL_FORM);
-    }
-  }, [editingItem, isModalOpen]);
+  const handleOpenCreate = () => {
+    setForm(INITIAL_FORM);
+    openCreate();
+  };
+
+  const handleOpenEdit = (item) => {
+    setForm({
+      name: item.name || '',
+      category: item.category || 'ai_ml',
+      icon: item.icon || '',
+      level: item.level || '',
+      context: item.context || '',
+      importance: item.importance ?? 1,
+    });
+    openEdit(item);
+  };
 
   const handleNameChange = (val) => {
     const autoCat = inferCategory(val);
@@ -167,7 +169,7 @@ export default function ManageSkills() {
             Manage technologies, frameworks, and tools displayed on the public site.
           </p>
         </div>
-        <Button onClick={openCreate} className="self-start sm:self-auto">
+        <Button onClick={handleOpenCreate} className="self-start sm:self-auto">
           <Plus size={16} />
           <span>Add skill</span>
         </Button>
@@ -234,7 +236,7 @@ export default function ManageSkills() {
               : 'Add your first skill to display on the public site.'
           }
           action={
-            <Button onClick={openCreate} variant="secondary">
+            <Button onClick={handleOpenCreate} variant="secondary">
               <Plus size={16} />
               <span>Add skill</span>
             </Button>
@@ -280,7 +282,7 @@ export default function ManageSkills() {
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     type="button"
-                    onClick={() => openEdit(skill)}
+                    onClick={() => handleOpenEdit(skill)}
                     className="p-1.5 text-muted hover:text-foreground rounded transition-colors"
                     title="Edit skill"
                     aria-label={`Edit ${skill.name}`}
